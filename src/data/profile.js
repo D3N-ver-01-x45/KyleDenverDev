@@ -9,7 +9,7 @@ export const profile = {
   name: 'Kyle Denver Delos Reyes',
   shortName: 'Kyle Denver',
   label: 'kyle denver delos reyes — bscs, ust-legazpi',
-  headline: ['I build web apps', 'and ship them.'],
+  headline: ['I can', 'make it happen.'],
   bio: '3rd-year Computer Science student in Albay, PH. I build with Laravel, React and Python, and I use AI to work faster — while still reading, testing and debugging every line.',
   photo: 'images/profile.jpg',
   // Split on purpose so spam bots can't read it from the code.
