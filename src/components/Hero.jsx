@@ -8,7 +8,7 @@ import CopyEmail from './CopyEmail.jsx'
 
 function Avatar() {
   const [failed, setFailed] = useState(false)
-  const ring = 'size-24 sm:size-36 shrink-0 rounded-full ring-2 ring-accent ring-offset-4 ring-offset-bg'
+  const ring = 'size-28 sm:size-44 shrink-0 rounded-full ring-2 ring-accent ring-offset-4 ring-offset-bg'
   if (failed || !profile.photo) {
     return (
       <div className={`${ring} grid place-items-center bg-surface text-2xl font-bold text-accent-ink`} aria-hidden="true">
@@ -20,8 +20,8 @@ function Avatar() {
     <img
       src={asset(profile.photo)}
       alt={profile.name}
-      width="144"
-      height="144"
+      width="176"
+      height="176"
       onError={() => setFailed(true)}
       className={`${ring} object-cover`}
     />
