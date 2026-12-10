@@ -1,4 +1,198 @@
 @import "tailwindcss";
 
-/* Dark mode is controlled by a "dark" class on <html> */
+/* Dark mode = "dark" class on <html> (set from the visitor's system theme or the toggle). */
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens from the Figma file (color/* variables). Utilities: bg-bg, text-ink, border-line, bg-accent ... */
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-on-accent: var(--c-on-accent);
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Dev · light */
+:root {
+  --c-bg: #f4f4f4;
+  --c-surface: #ffffff;
+  --c-line: #e0e0e0;
+  --c-ink: #0a0a0a;
+  --c-muted: #5c5c5c;
+  --c-accent: #c6f432;
+  --c-accent-ink: #4d7c0f;
+  --c-on-accent: #0a0a0a;
+  color-scheme: light;
+}
+
+/* Dev · dark */
+.dark {
+  --c-bg: #0a0a0a;
+  --c-surface: #161616;
+  --c-line: #2a2a2a;
+  --c-ink: #fafafa;
+  --c-muted: #9a9a9a;
+  --c-accent: #c6f432;
+  --c-accent-ink: #c6f432;
+  --c-on-accent: #0a0a0a;
+  color-scheme: dark;
+}
+
+/* Life · light */
+[data-side="life"] {
+  --c-bg: #eaf3fb;
+  --c-surface: #ffffff;
+  --c-line: #c9ddf0;
+  --c-ink: #174a7c;
+  --c-muted: #4f7397;
+  --c-accent: #2fd3a0;
+  --c-accent-ink: #0e8f68;
+  --c-on-accent: #0b1e33;
+}
+
+/* Life · dark */
+.dark[data-side="life"] {
+  --c-bg: #0b1e33;
+  --c-surface: #12304f;
+  --c-line: #1e4166;
+  --c-ink: #eaf3fb;
+  --c-muted: #8fb3d1;
+  --c-accent: #2fd3a0;
+  --c-accent-ink: #2fd3a0;
+  --c-on-accent: #0b1e33;
+}
+
+@layer base {
+html {
+  background-color: var(--c-bg);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--c-bg);
+  color: var(--c-ink);
+  font-family: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.45s ease, color 0.45s ease;
+}
+
+::selection {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+}
+
+/* ---------- motion ---------- */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.page-in { animation: page-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.reveal { opacity: 0; }
+.reveal.is-in { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@keyframes blink { 50% { opacity: 0; } }
+.blink { animation: blink 1.06s steps(1) infinite; }
+
+@keyframes dots {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+.typing span { animation: dots 1.2s infinite; }
+.typing span:nth-child(2) { animation-delay: 0.15s; }
+.typing span:nth-child(3) { animation-delay: 0.3s; }
+
+/* Diagonal-line placeholder for missing screenshots */
+.placeholder-lines {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 11px,
+    color-mix(in srgb, var(--c-line) 70%, transparent) 11px 12px
+  );
+}
+
+/* Thin, theme-colored scrollbars inside scroll areas */
+.thin-scroll { scrollbar-width: thin; scrollbar-color: var(--c-line) transparent; }
+
+/* ---------- custom cursor (mouse devices only, see Cursor.jsx) ---------- */
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 80;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 1.5px solid var(--c-accent);
+  border-radius: 999px;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-on-accent);
+  font: 500 12px/1 "JetBrains Mono Variable", ui-monospace, monospace;
+  transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, background-color 0.2s ease,
+    border-radius 0.2s ease, opacity 0.25s ease;
+  will-change: transform;
+}
+.cursor-ring[data-state="link"] {
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  background: color-mix(in srgb, var(--c-accent) 18%, transparent);
+}
+.cursor-ring[data-state="external"] {
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  background: var(--c-accent);
+  font-size: 16px;
+}
+.cursor-ring[data-state="view"] {
+  width: 64px;
+  height: 28px;
+  margin: -14px 0 0 -32px;
+  background: var(--c-accent);
+}
+.cursor-ring[data-state="text"] {
+  width: 10px;
+  height: 22px;
+  margin: -11px 0 0 -5px;
+  border-radius: 2px;
+  border-color: transparent;
+  background: var(--c-accent);
+  animation: blink 1.06s steps(1) infinite;
+}
+.cursor-ring[data-hidden="true"] { opacity: 0; }
+
+/* Respect "reduce motion" */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; }
+}
