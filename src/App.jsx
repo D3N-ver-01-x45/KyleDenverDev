@@ -3,7 +3,6 @@ import { HashRouter, Route, Routes, useLocation } from 'react-router'
 import Dev from './pages/Dev.jsx'
 import Life from './pages/Life.jsx'
 import Chat from './components/Chat.jsx'
-import Cursor from './components/Cursor.jsx'
 import { syncThemeColor } from './lib/utils.js'
 
 function Shell() {
@@ -27,7 +26,6 @@ function Shell() {
         </Routes>
       </div>
       <Chat />
-      <Cursor />
     </>
   )
 }
