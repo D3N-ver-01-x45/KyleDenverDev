@@ -112,7 +112,7 @@ export default function Chat() {
         ref={launcherRef}
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Ask AI Kyle — chat with the AI version of Kyle"
+        aria-label="Kyle Denver at your service — chat with the AI version of Kyle"
         className="group fixed bottom-5 right-4 z-50 flex items-center gap-3 rounded-full transition-transform hover:-translate-y-0.5 sm:bottom-6 sm:right-6 sm:border sm:border-line sm:bg-surface sm:py-1.5 sm:pl-1.5 sm:pr-5 sm:shadow-xl sm:shadow-black/25"
       >
         <span className="relative">
@@ -123,9 +123,9 @@ export default function Chat() {
         </span>
         <span className="hidden flex-col items-start leading-tight sm:flex">
           <span className="flex items-center gap-1.5 text-sm font-medium">
-            <span className="size-2 rounded-full bg-accent" /> Ask AI Kyle
+            <span className="size-2 rounded-full bg-accent" /> Kyle Denver at your service
           </span>
-          <span className="text-[11px] text-muted">about my work and projects</span>
+          <span className="text-[11px] text-muted">AI version · ask about my work</span>
         </span>
       </button>
     )
@@ -142,7 +142,7 @@ export default function Chat() {
         <Face className="size-[38px] rounded-full" />
         <div className="min-w-0 flex-1">
           <p className="flex items-center gap-2 font-medium">
-            Kyle
+            Kyle Denver
             <span className="rounded-full border border-accent px-2 py-px font-mono text-[10px] text-accent-ink">AI version</span>
           </p>
           <p className="text-xs text-muted">Answers from my portfolio</p>
