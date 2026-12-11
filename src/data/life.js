@@ -25,7 +25,7 @@ export const infobox = {
   rows: [
     ['Nationality', 'Filipino'],
     ['Home province', '[[Albay]], Philippines'],
-    ['Education', '[[University of Santo Tomas–Legazpi]] (BS Computer Science, ongoing)'],
+    ['Education', '[[University of Santo Tomas–Legazpi]] (BS Computer Science, CEAFA, ongoing)'],
     ['Occupation', 'Student, web developer'],
     ['Known for', 'Building things that work; long, slow runs'],
     ['Running team', 'Team Ginishers Multisports'],
@@ -41,7 +41,7 @@ export const sections = [
     id: 'education',
     title: 'Early life and education',
     paragraphs: [
-      'Delos Reyes finished junior high school at Bascaran National High School in Albay. For senior high school he moved to Sta. Maria, Bulacan, where he lived for three years and took the TVL – ICT strand at Sta. Maria National High School, graduating with honors. He then returned to Albay and is now a third-year Bachelor of Science in Computer Science student at the [[University of Santo Tomas–Legazpi]].',
+      'Delos Reyes finished junior high school at Bascaran National High School in Albay. For senior high school he moved to Sta. Maria, Bulacan, where he lived for three years and took the TVL – ICT strand at Sta. Maria National High School, graduating with honors. He then returned to Albay and is now a third-year Bachelor of Science in Computer Science student under the CEAFA department of the [[University of Santo Tomas–Legazpi]].',
     ],
   },
   {
