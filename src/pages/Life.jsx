@@ -1,5 +1,6 @@
 import { Fragment } from 'react'
 import Nav from '../components/Nav.jsx'
+import PhotoStack from '../components/PhotoStack.jsx'
 import { Footer } from '../components/Contact.jsx'
 import { asset, useReveal } from '../lib/utils.js'
 import { article, infobox, sections, gallery, references, externalLinks } from '../data/life.js'
@@ -251,10 +252,8 @@ export default function Life() {
             ))}
 
             <H2 id="gallery">Gallery</H2>
-            <div ref={galleryRef} className="reveal stagger mt-4 grid grid-cols-2 items-start gap-3 md:grid-cols-4">
-              {gallery.map((g) => (
-                <Figure key={g.src} {...g} />
-              ))}
+            <div ref={galleryRef} className="reveal mt-6 pb-2">
+              <PhotoStack photos={gallery} />
             </div>
 
             <H2 id="references">References</H2>

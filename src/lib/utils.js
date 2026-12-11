@@ -61,7 +61,15 @@ export function useTheme() {
   const toggle = useCallback(() => {
     const next = !document.documentElement.classList.contains('dark')
     save(next ? 'dark' : 'light')
-    setDark(next)
+    const apply = () => {
+      document.documentElement.classList.toggle('dark', next)
+      syncThemeColor()
+      setDark(next)
+    }
+    // Diagonal wipe between themes where the browser supports it
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (document.startViewTransition && !still) document.startViewTransition(apply)
+    else apply()
   }, [])
 
   return { dark, toggle }

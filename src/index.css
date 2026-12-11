@@ -206,6 +206,19 @@ body {
 .stagger > :nth-child(16) { --i: 15; }
 .stagger > :nth-child(n + 17) { --i: 16; }
 
+/* Theme switch: the new theme sweeps in on a diagonal */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: theme-wipe 0.7s cubic-bezier(0.7, 0, 0.3, 1); }
+@keyframes theme-wipe {
+  from { clip-path: polygon(0 0, 0 0, -35% 100%, -35% 100%); }
+  to { clip-path: polygon(0 0, 135% 0, 100% 100%, -35% 100%); }
+}
+
+/* GitHub graph cells ripple in */
+@keyframes cell-pop { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
+.reveal.is-in .gh-cell { animation: cell-pop 0.45s var(--spring) backwards; animation-delay: var(--d, 0ms); }
+
 /* Respect "reduce motion" */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -216,5 +229,5 @@ body {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; }
   .card, .press, .card:hover, .press:hover, .press:active, .card:active { transform: none !important; }
-  .reveal.is-in .stagger > *, .group:hover .hop { animation: none !important; }
+  .reveal.is-in .stagger > *, .group:hover .hop, .reveal.is-in .gh-cell { animation: none !important; }
 }

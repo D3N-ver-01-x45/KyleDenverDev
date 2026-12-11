@@ -68,8 +68,8 @@ function Graph({ days }) {
             <span
               key={d.date}
               title={`${d.count} contribution${d.count === 1 ? '' : 's'} on ${d.date}`}
-              className="size-[11px] rounded-[3px]"
-              style={cellStyle(d.level)}
+              className="gh-cell size-[11px] rounded-[3px]"
+              style={{ ...cellStyle(d.level), '--d': `${Math.floor(i / 7) * 9 + (i % 7) * 18}ms` }}
             />
           ) : (
             <span key={`pad-${i}`} className="size-[11px]" />

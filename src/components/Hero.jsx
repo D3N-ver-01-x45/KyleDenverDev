@@ -5,6 +5,7 @@ import { asset } from '../lib/utils.js'
 import Icon from './Icon.jsx'
 import { BRAND } from '../lib/brands.js'
 import CopyEmail from './CopyEmail.jsx'
+import PixelAvatar from './PixelAvatar.jsx'
 
 function Avatar() {
   const [failed, setFailed] = useState(false)
@@ -17,13 +18,12 @@ function Avatar() {
     )
   }
   return (
-    <img
+    <PixelAvatar
       src={asset(profile.photo)}
+      art={profile.avatarArt ? asset(profile.avatarArt) : undefined}
       alt={profile.name}
-      width="176"
-      height="176"
       onError={() => setFailed(true)}
-      className={`${ring} object-cover`}
+      className={`${ring} block`}
     />
   )
 }
