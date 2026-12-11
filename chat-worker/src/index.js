@@ -68,27 +68,52 @@ export default {
     if (!contents.length) return json({ error: 'Ask me something first.' }, 400)
     if (!env.GEMINI_API_KEY) return json({ error: 'Chat is not configured yet.' }, 500)
 
-    const model = env.GEMINI_MODEL || 'gemini-3.1-flash-lite'
+    // Try the main model; if Google says it's overloaded, retry once, then fall back to other models.
+    const models = [
+      env.GEMINI_MODEL || 'gemini-3.1-flash-lite',
+      ...(env.GEMINI_FALLBACKS || 'gemini-3.5-flash-lite,gemini-2.5-flash-lite').split(','),
+    ]
+      .map((m) => m.trim())
+      .filter((m, i, all) => m && all.indexOf(m) === i)
     const base = env.GEMINI_API_BASE || 'https://generativelanguage.googleapis.com'
-    let res
-    try {
-      res = await fetch(`${base}/v1beta/models/${model}:generateContent`, {
+    const payload = JSON.stringify({
+      systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+      contents,
+      generationConfig: { temperature: 0.8, maxOutputTokens: 800 },
+    })
+    const callModel = (model) =>
+      fetch(`${base}/v1beta/models/${model}:generateContent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents,
-          generationConfig: { temperature: 0.8, maxOutputTokens: 800 },
-        }),
+        body: payload,
       })
-    } catch (err) {
-      console.log('Gemini unreachable', String(err))
-      return json({ error: 'AI is unavailable right now.' }, 502)
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+
+    let res = null
+    let lastStatus = 0
+    for (const [i, model] of models.entries()) {
+      for (let attempt = 0; attempt < (i === 0 ? 2 : 1); attempt++) {
+        try {
+          res = await callModel(model)
+        } catch (err) {
+          console.log('Gemini unreachable', model, String(err))
+          res = null
+          continue
+        }
+        if (res.ok) break
+        lastStatus = res.status
+        console.log('Gemini error', model, res.status, (await res.text()).slice(0, 300))
+        // only overload/server errors are worth retrying the same model
+        if (![500, 503].includes(res.status)) break
+        await sleep(700)
+      }
+      if (res && res.ok) break
+      // a bad key won't work on any model, so stop early
+      if ([400, 401, 403].includes(lastStatus)) break
     }
 
-    if (res.status === 429) return json({ error: 'Busy right now — try again in a minute.' }, 429)
-    if (!res.ok) {
-      console.log('Gemini error', res.status, (await res.text()).slice(0, 500))
+    if (!res || !res.ok) {
+      if (lastStatus === 429) return json({ error: 'Busy right now — try again in a minute.' }, 429)
       return json({ error: 'AI is unavailable right now.' }, 502)
     }
 
