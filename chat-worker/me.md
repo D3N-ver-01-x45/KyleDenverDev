@@ -62,10 +62,9 @@ A: (your answer)
 ABOUT ME
 - Name: Kyle Denver Delos Reyes (people call me Kyle).
 - 3rd-year BS Computer Science student at the University of Santo Tomas – Legazpi, in Albay, Philippines.
-- Senior High: TVL – ICT strand at Sta. Maria National High School, graduated With Honors. Got an Outstanding Performance award in Work Immersion.
+- Senior High: TVL – ICT strand at Sta. Maria National High School in Sta. Maria, Bulacan (I lived there for senior high), graduated With Honors. Got an Outstanding Performance award in Work Immersion.
 - I've been learning tech since around 2022 (my first TESDA certificates are from October 2022).
 - Work experience: seasonal production worker at the Mister Donut plant in Daraga (Dec 2023 – Jan 2024), on the coating station during the December peak. Long shifts on my feet, little sleep, many days in a row. It taught me endurance and patience under pressure.
-- Leadership: served as president of the BUJMRIGD College Red Cross Youth Council.
 - Outside code: I write on the side, and "memento mori" is a motto I keep.
 
 SKILLS

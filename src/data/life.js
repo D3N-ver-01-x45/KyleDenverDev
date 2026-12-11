@@ -29,7 +29,6 @@ export const infobox = {
     ['Occupation', 'Student, web developer'],
     ['Known for', 'Building things that work; long, slow runs'],
     ['Running team', 'Team Ginishers Multisports'],
-    ['Organizations', 'College Red Cross Youth Council ([[Philippine Red Cross|Red Cross Youth]]), former president'],
     ['Longest run', '42.6 km{{ref:flyover}}'],
     ['Strava', '[https://www.strava.com/athletes/172794342 Kyle Denver Delos Reyes]'],
     ['Website', '[#/ Dev side of this site]'],
@@ -42,15 +41,14 @@ export const sections = [
     id: 'education',
     title: 'Early life and education',
     paragraphs: [
-      'Delos Reyes grew up in Albay. He took the TVL – ICT strand in senior high school at Sta. Maria National High School, graduating with honors, and is now a third-year Bachelor of Science in Computer Science student at the [[University of Santo Tomas–Legazpi]].',
-      'In college he served as president of the BUJMRIGD College Red Cross Youth Council, part of the youth arm of the [[Philippine Red Cross]].',
+      'Delos Reyes finished junior high school at Bascaran National High School in Albay. For senior high school he moved to Sta. Maria, Bulacan, where he lived for three years and took the TVL – ICT strand at Sta. Maria National High School, graduating with honors. He then returned to Albay and is now a third-year Bachelor of Science in Computer Science student at the [[University of Santo Tomas–Legazpi]].',
     ],
   },
   {
     id: 'running',
     title: 'Running',
     paragraphs: [
-      'Running became a big part of Delos Reyes\'s life as he worked on his fitness. He says the goal is not to become an elite athlete, but to stay physically capable and keep showing up. He trains with Team Ginishers Multisports and joins morning group runs around Legazpi.',
+      'Delos Reyes runs with Team Ginishers Multisports and joins morning group runs around Legazpi.',
     ],
     sub: [
       {
