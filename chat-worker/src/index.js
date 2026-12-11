@@ -78,7 +78,7 @@ export default {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
           contents,
-          generationConfig: { temperature: 0.6, maxOutputTokens: 800 },
+          generationConfig: { temperature: 0.8, maxOutputTokens: 800 },
         }),
       })
     } catch (err) {

@@ -3,6 +3,8 @@
   "name": "kyle-chat",
   "main": "src/index.js",
   "compatibility_date": "2025-09-01",
+  // Lets src/knowledge.js import me.md as plain text
+  "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
   "vars": {
     // Websites allowed to use this chat (comma-separated). Add your live site URL here later.
     "ALLOWED_ORIGINS": "http://localhost:5173,http://localhost:4173,https://d3n-ver-01-x45.github.io",
