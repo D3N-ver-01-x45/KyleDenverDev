@@ -4,7 +4,7 @@ import Section from './Section.jsx'
 export default function Education() {
   return (
     <Section id="education" num="06" label="education">
-      <ol className="relative grid gap-6 border-l border-line pl-6 sm:border-0 sm:pl-0">
+      <ol className="stagger relative grid gap-6 border-l border-line pl-6 sm:border-0 sm:pl-0">
         {education.map((e) => (
           <li key={e.school} className="relative grid gap-1 sm:grid-cols-[150px_1fr] sm:gap-6">
             <span

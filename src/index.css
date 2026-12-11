@@ -135,6 +135,77 @@ body {
 /* Thin, theme-colored scrollbars inside scroll areas */
 .thin-scroll { scrollbar-width: thin; scrollbar-color: var(--c-line) transparent; }
 
+
+/* ---------- Motion polish: springy cards, press, hop, stagger ---------- */
+:root { --spring: cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* Cards lift with a little overshoot and get a soft spotlight that follows the pointer */
+.card {
+  position: relative;
+  isolation: isolate;
+  transition: transform 0.45s var(--spring), border-color 0.2s, box-shadow 0.35s;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--c-accent) 16%, transparent), transparent 70%);
+}
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--c-accent) 55%, var(--c-line));
+    box-shadow: 0 14px 32px -14px color-mix(in srgb, var(--c-accent) 40%, transparent);
+  }
+  .card:hover::before { opacity: 1; }
+  .press:hover { transform: translateY(-2px) scale(1.04); }
+}
+.card:active { transform: scale(0.98); transition-duration: 0.15s; }
+
+/* Buttons and chips squish when pressed */
+.press { transition: transform 0.4s var(--spring), border-color 0.2s, color 0.2s, background-color 0.2s; }
+.press:active { transform: scale(0.93); transition-duration: 0.12s; }
+
+/* Icons do a small hop when their parent is hovered */
+@keyframes hop {
+  0% { transform: translateY(0); }
+  30% { transform: translateY(-6px) rotate(-6deg); }
+  55% { transform: translateY(0); }
+  75% { transform: translateY(-2px); }
+  100% { transform: translateY(0); }
+}
+@media (hover: hover) { .group:hover .hop { animation: hop 0.6s ease-out; } }
+
+/* Items in a .stagger list pop in one after another when the section scrolls into view */
+@keyframes pop {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.reveal.is-in .stagger > * { animation: pop 0.65s var(--spring) backwards; animation-delay: calc(var(--i, 0) * 55ms + 120ms); }
+.stagger > :nth-child(1) { --i: 0; }
+.stagger > :nth-child(2) { --i: 1; }
+.stagger > :nth-child(3) { --i: 2; }
+.stagger > :nth-child(4) { --i: 3; }
+.stagger > :nth-child(5) { --i: 4; }
+.stagger > :nth-child(6) { --i: 5; }
+.stagger > :nth-child(7) { --i: 6; }
+.stagger > :nth-child(8) { --i: 7; }
+.stagger > :nth-child(9) { --i: 8; }
+.stagger > :nth-child(10) { --i: 9; }
+.stagger > :nth-child(11) { --i: 10; }
+.stagger > :nth-child(12) { --i: 11; }
+.stagger > :nth-child(13) { --i: 12; }
+.stagger > :nth-child(14) { --i: 13; }
+.stagger > :nth-child(15) { --i: 14; }
+.stagger > :nth-child(16) { --i: 15; }
+.stagger > :nth-child(n + 17) { --i: 16; }
+
 /* Respect "reduce motion" */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -144,4 +215,6 @@ body {
   }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; }
+  .card, .press, .card:hover, .press:hover, .press:active, .card:active { transform: none !important; }
+  .reveal.is-in .stagger > *, .group:hover .hop { animation: none !important; }
 }

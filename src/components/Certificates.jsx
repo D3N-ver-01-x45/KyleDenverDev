@@ -30,7 +30,7 @@ export default function Certificates() {
               type="button"
               onClick={() => setFilter(c)}
               aria-pressed={filter === c}
-              className={`rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors ${
+              className={`press rounded-full border px-3.5 py-1.5 font-mono text-xs ${
                 filter === c
                   ? 'border-accent bg-accent text-on-accent'
                   : 'border-line text-muted hover:border-accent/60 hover:text-ink'
@@ -42,7 +42,7 @@ export default function Certificates() {
         </div>
       )}
 
-      <ul className="grid gap-2.5">
+      <ul className="stagger grid gap-2.5">
         {shown.map((c) => (
           <li key={c.title}>
             <a
@@ -50,7 +50,7 @@ export default function Certificates() {
               target="_blank"
               rel="noreferrer"
               data-cursor="view"
-              className="group flex items-center gap-4 rounded-xl border border-line bg-surface px-4 py-3.5 transition-colors hover:border-accent/60"
+              className="card group flex items-center gap-4 rounded-xl border border-line bg-surface px-4 py-3.5"
             >
               <Logo logo={c.logo} />
               <span className="min-w-0 flex-1">

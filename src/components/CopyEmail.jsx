@@ -21,7 +21,7 @@ export default function CopyEmail({ variant = 'inline' }) {
       <button
         type="button"
         onClick={onCopy}
-        className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-medium text-on-accent transition-transform hover:scale-[1.03] active:scale-[0.98]"
+        className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-medium text-on-accent press"
       >
         {copied ? <LuCheck className="size-4" /> : <LuCopy className="size-4" />}
         {copied ? 'Email copied' : 'Copy email'}

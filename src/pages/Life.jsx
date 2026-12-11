@@ -1,7 +1,7 @@
 import { Fragment } from 'react'
 import Nav from '../components/Nav.jsx'
 import { Footer } from '../components/Contact.jsx'
-import { asset } from '../lib/utils.js'
+import { asset, useReveal } from '../lib/utils.js'
 import { article, infobox, sections, gallery, references, externalLinks } from '../data/life.js'
 
 const LINK = 'text-[#1d6fb8] hover:underline underline-offset-2 dark:text-[#8fd0ff]'
@@ -77,7 +77,7 @@ function P({ text }) {
 
 function Figure({ src, alt, caption, className = '' }) {
   return (
-    <figure className={`rounded-lg border border-line bg-surface p-1.5 ${className}`}>
+    <figure className={`card rounded-lg border border-line bg-surface p-1.5 ${className}`}>
       <a href={asset(src)} target="_blank" rel="noreferrer">
         <img src={asset(src)} alt={alt} loading="lazy" className="w-full rounded-md object-cover" />
       </a>
@@ -181,6 +181,7 @@ function EventsTable({ table }) {
 }
 
 export default function Life() {
+  const galleryRef = useReveal()
   return (
     <>
       <Nav side="life" />
@@ -250,7 +251,7 @@ export default function Life() {
             ))}
 
             <H2 id="gallery">Gallery</H2>
-            <div className="mt-4 grid grid-cols-2 items-start gap-3 md:grid-cols-4">
+            <div ref={galleryRef} className="reveal stagger mt-4 grid grid-cols-2 items-start gap-3 md:grid-cols-4">
               {gallery.map((g) => (
                 <Figure key={g.src} {...g} />
               ))}

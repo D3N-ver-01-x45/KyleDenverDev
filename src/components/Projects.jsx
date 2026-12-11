@@ -7,13 +7,13 @@ import Section from './Section.jsx'
 export default function Projects() {
   return (
     <Section id="projects" num="01" label="projects">
-      <ol className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+      <ol className="stagger grid gap-3">
         {projects.map((p, i) => (
           <li
             key={p.title}
-            className="group grid gap-x-5 gap-y-2 p-4 transition-colors duration-200 hover:bg-bg/60 sm:grid-cols-[2.5rem_1fr_auto] sm:items-start sm:p-5"
+            className="card group grid gap-x-5 gap-y-2 rounded-2xl border border-line bg-surface p-4 sm:grid-cols-[2.5rem_1fr_auto] sm:items-start sm:p-5"
           >
-            <span className="font-mono text-xs text-muted sm:pt-1">
+            <span className="font-mono text-xs text-muted transition-colors group-hover:text-accent-ink sm:pt-1">
               {String(i + 1).padStart(2, '0')}
             </span>
 

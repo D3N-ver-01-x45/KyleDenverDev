@@ -59,7 +59,7 @@ export default function Nav({ side = 'dev', links = [] }) {
 
         <Link
           to={isDev ? '/life' : '/'}
-          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-medium text-on-accent transition-transform hover:scale-[1.03] active:scale-[0.98]"
+          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-medium text-on-accent press"
         >
           {isDev ? 'Dev' : 'Life'} <span aria-hidden="true">⇄</span> {isDev ? 'Life' : 'Dev'}
         </Link>
