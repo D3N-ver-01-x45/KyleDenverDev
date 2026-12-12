@@ -6,6 +6,7 @@ import Icon from './Icon.jsx'
 import { BRAND } from '../lib/brands.js'
 import CopyEmail from './CopyEmail.jsx'
 import PixelAvatar from './PixelAvatar.jsx'
+import { TypedLabel, TypedHeadline } from './TypedHero.jsx'
 
 function Avatar() {
   const [failed, setFailed] = useState(false)
@@ -75,13 +76,14 @@ export default function Hero() {
         </div>
       </div>
 
-      <p className="mt-9 font-mono text-[13px] text-muted">{profile.label}</p>
+      <TypedLabel text={profile.label} className="mt-9 font-mono text-[13px] text-muted" />
 
-      <h1 className="mt-4 text-[clamp(2.6rem,8.5vw,5.4rem)] font-bold leading-[1.02] tracking-[-0.04em]">
-        {profile.headline[0]}
-        <br />
-        <span className="text-accent-ink">{profile.headline[1]}</span>
-      </h1>
+      <TypedHeadline
+        lines={profile.headline}
+        rotate={profile.headlineRotate ?? ['build it.', 'debug it.', 'learn it.']}
+        accentClass="text-accent-ink"
+        className="mt-4 text-[clamp(2.6rem,8.5vw,5.4rem)] font-bold leading-[1.02] tracking-[-0.04em]"
+      />
 
       <p className="mt-6 max-w-[40rem] text-[17px] leading-relaxed text-muted sm:text-lg">{profile.bio}</p>
 
