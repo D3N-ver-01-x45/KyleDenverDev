@@ -52,11 +52,15 @@ export const projects = [
     links: [{ label: 'GitHub', url: 'https://github.com/D3N-ver-01-x45/five-stitches' }],
   },
   {
-    title: 'PUJ Fare Calculator (Albay)',
-    tag: 'Data · Local transport',
-    description: 'Point-to-point jeepney fare computation for routes around Albay.',
-    image: 'images/projects/puj-fare.png',
-    links: [],
+    title: 'CSC Reviewer',
+    tag: 'React · Vite · Study tool',
+    description:
+      'A visual, step-by-step reviewer for the Philippine Civil Service Exam: a 4-week daily plan, animated lessons for work problems, a mistakes deck and a timed mock exam. Questions are generated fresh each time.',
+    image: 'images/projects/csc-reviewer.png',
+    links: [
+      { label: 'Live site', url: 'https://d3n-ver-01-x45.github.io/csc-reviewer/' },
+      { label: 'GitHub', url: 'https://github.com/D3N-ver-01-x45/csc-reviewer' },
+    ],
   },
 ]
 

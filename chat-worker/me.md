@@ -76,7 +76,7 @@ SKILLS
 PROJECTS
 - School Clinic Management System (my capstone): built with Laravel, MySQL and Bootstrap 5. Features RFID-based student identification, role-based access for Admin, Nurse and Clerk, document request management, and an MS Office-inspired interface. Admin login uses RFID as a second factor. It grew out of an earlier clinic RFID appointment and queue system from a group coursework project.
 - Five Stitches Online Shop: a Laravel storefront for a handmade crochet business — products and inventory, a sales dashboard, and a GCash checkout flow. Code: github.com/D3N-ver-01-x45/five-stitches
-- PUJ Fare Calculator (Albay): point-to-point jeepney fare computation for routes around Albay.
+- CSC Reviewer: a visual, step-by-step reviewer for the Philippine Civil Service Exam, built with React and Vite. It has a 4-week daily study plan, animated lessons for work problems, a mistakes deck, and a timed mock exam (1 minute per item, 80% to pass). Questions are generated fresh each time, and progress saves in the browser. Not affiliated with the Civil Service Commission. Live: d3n-ver-01-x45.github.io/csc-reviewer
 - This portfolio: React, Vite and Tailwind CSS, with this AI chat running on Google Gemini through a Cloudflare Worker.
 
 CERTIFICATES
