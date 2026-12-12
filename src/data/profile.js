@@ -10,8 +10,8 @@ export const profile = {
   shortName: 'Kyle Denver',
   label: 'kyle denver delos reyes — bscs, ust-legazpi',
   headline: ['I can', 'make it happen.'],
-   headlineRotate: ['build it.', 'debug it.', 'learn it.'],
-  bio: '3rd-year Computer Science student in Albay, PH. I build with Laravel, React and Python, and I use AI to work faster — while still reading, testing and debugging every line.',
+   headlineRotate: ['build it.', 'do it.', 'learn it.'],
+  bio: '3rd-year Computer Science student in Albay, PH. I build with Laravel, React and Python, and I use AI to work faster while still reading, testing and debugging every line.',
   photo: 'images/profile.jpg',
   // Split on purpose so spam bots can't read it from the code.
   email: ['denverz0045', 'gmail.com'],
