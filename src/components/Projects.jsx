@@ -143,7 +143,7 @@ function Showcase({ p, n }) {
             src={asset(mobileOf(p.image))}
             alt={`${p.title} on a phone`}
             loading="lazy"
-            className="absolute -bottom-10 right-4 w-[28%] max-w-[140px] rotate-[4deg] rounded-[18px] border-[4px] border-[#1d1d1d] shadow-2xl transition-transform duration-500 [transition-timing-function:var(--spring)] group-hover:-translate-y-4 group-data-[active=true]:-translate-y-4 group-hover:rotate-0 group-data-[active=true]:rotate-0 sm:right-8"
+            className="float absolute -bottom-10 right-4 w-[28%] max-w-[140px] rotate-[4deg] rounded-[18px] border-[4px] border-[#1d1d1d] shadow-2xl transition-transform duration-500 [transition-timing-function:var(--spring)] group-hover:-translate-y-4 group-data-[active=true]:-translate-y-4 group-hover:rotate-0 group-data-[active=true]:rotate-0 sm:right-8"
           />
         )}
       </div>
@@ -182,7 +182,8 @@ function PhoneShowcase({ p, n }) {
             src={asset(src)}
             alt={`${p.title} screen ${i + 1}`}
             loading="lazy"
-            className={`absolute w-[32%] max-w-[170px] rounded-[20px] border-[4px] border-[#1d1d1d] shadow-2xl transition-transform duration-500 [transition-timing-function:var(--spring)] ${pose[i]}`}
+            style={{ animationDelay: `${i * -1.3}s` }}
+            className={`float absolute w-[32%] max-w-[170px] rounded-[20px] border-[4px] border-[#1d1d1d] shadow-2xl transition-transform duration-500 [transition-timing-function:var(--spring)] ${pose[i]}`}
           />
         ))}
       </div>
