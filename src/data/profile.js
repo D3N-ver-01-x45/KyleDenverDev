@@ -36,12 +36,11 @@ export const languages = [
 // links: [{ label: 'GitHub', url: 'https://github.com/...' }, { label: 'Live demo', url: '...' }]
 export const projects = [
   {
-    title: 'School Clinic Management System',
-    tag: 'Laravel · MySQL · Capstone',
+    title: 'Rage – Self Tracker',
+    tag: 'Kotlin · Jetpack Compose · Android',
     description:
-      'RFID student check-in, role-based access for admin, nurse and clerk, and document requests for the campus clinic.',
-    image: 'images/projects/clinic.png',
-    links: [],
+      'An offline Android fitness tracker: a GitHub-style training heatmap with streaks, a PR log with estimated 1RM charts, and a calorie log with a daily target. Locked behind fingerprint or PIN, data encrypted on the phone, no internet permission and no login.',
+    links: [{ label: 'GitHub', url: 'https://github.com/D3N-ver-01-x45/rage' }],
   },
   {
     title: 'Five Stitches Online Shop',
