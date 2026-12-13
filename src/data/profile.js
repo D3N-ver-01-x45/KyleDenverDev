@@ -62,6 +62,13 @@ export const projects = [
       { label: 'GitHub', url: 'https://github.com/D3N-ver-01-x45/csc-reviewer' },
     ],
   },
+  {
+    title: 'Rage – Self Tracker',
+    tag: 'Kotlin · Jetpack Compose · Android',
+    description:
+      'An offline Android fitness tracker: a GitHub-style training heatmap with streaks, a PR log with estimated 1RM charts, and a calorie log with a daily target. Locked behind fingerprint or PIN, data encrypted on the phone, no internet permission and no login.',
+    links: [{ label: 'GitHub', url: 'https://github.com/D3N-ver-01-x45/rage' }],
+  },
 ]
 
 export const stack = [
