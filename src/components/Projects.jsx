@@ -7,6 +7,8 @@ import Section from './Section.jsx'
 
 // A project with an `image` that exists gets the big showcase card (desktop + phone screenshots).
 // Put a phone screenshot next to it named like the image plus "-mobile" (csc-reviewer-mobile.png).
+// A mobile app can list phone screenshots instead: screens: ['images/projects/rage-1.png', ...]
+//   → the card shows them as a fan of phones.
 // Projects without screenshots stay as compact cards.
 const liveUrl = (p) => p.links.find((l) => /live|demo|site/i.test(l.label))?.url
 const mobileOf = (src) => src.replace(/(\.\w+)$/, '-mobile$1')
@@ -133,6 +135,42 @@ function Showcase({ p, n }) {
   )
 }
 
+function PhoneShowcase({ p, n }) {
+  const shots = p.screens.slice(0, 3)
+  // middle phone in front, the others fanned out behind it
+  const pose = shots.length === 1 ? [''] : shots.length === 2
+    ? ['-rotate-6 -translate-x-[38%] group-hover:-translate-x-[48%] group-hover:-rotate-[9deg]', 'rotate-6 translate-x-[38%] group-hover:translate-x-[48%] group-hover:rotate-[9deg]']
+    : [
+        '-rotate-[8deg] -translate-x-[62%] translate-y-4 group-hover:-translate-x-[78%] group-hover:-rotate-[12deg]',
+        'z-10 group-hover:-translate-y-2',
+        'rotate-[8deg] translate-x-[62%] translate-y-4 group-hover:translate-x-[78%] group-hover:rotate-[12deg]',
+      ]
+  return (
+    <li className="card group grid overflow-hidden rounded-2xl border border-line bg-surface md:grid-cols-[1fr_1.15fr]">
+      <div className="flex flex-col p-5 sm:p-6">
+        <span className="font-mono text-xs text-muted transition-colors group-hover:text-accent-ink">{n} · featured</span>
+        <h3 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">{p.title}</h3>
+        <p className="mt-1 font-mono text-xs text-accent-ink">{p.tag}</p>
+        <p className="mt-3 text-sm leading-relaxed text-muted">{p.description}</p>
+        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-5 text-sm">
+          <Links p={p} />
+        </div>
+      </div>
+      <div className="relative grid h-[340px] place-items-center overflow-hidden bg-bg/60 sm:h-[380px] md:h-auto md:min-h-[380px]">
+        {shots.map((src, i) => (
+          <img
+            key={src}
+            src={asset(src)}
+            alt={`${p.title} screen ${i + 1}`}
+            loading="lazy"
+            className={`absolute w-[32%] max-w-[170px] rounded-[20px] border-[4px] border-[#1d1d1d] shadow-2xl transition-transform duration-500 [transition-timing-function:var(--spring)] ${pose[i]}`}
+          />
+        ))}
+      </div>
+    </li>
+  )
+}
+
 function Compact({ p, n }) {
   return (
     <li className="card group grid gap-x-5 gap-y-2 rounded-2xl border border-line bg-surface p-4 sm:grid-cols-[2.5rem_1fr_auto] sm:items-start sm:p-5">
@@ -150,7 +188,9 @@ function Compact({ p, n }) {
 }
 
 function ProjectItem({ p, n }) {
+  const hasScreens = useImageExists(p.screens?.[0])
   const hasShot = useImageExists(p.image)
+  if (hasScreens) return <PhoneShowcase p={p} n={n} />
   return hasShot ? <Showcase p={p} n={n} /> : <Compact p={p} n={n} />
 }
 
