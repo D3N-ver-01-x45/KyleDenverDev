@@ -167,6 +167,14 @@ body {
   .press:hover { transform: translateY(-2px) scale(1.04); }
 }
 .card:active { transform: scale(0.98); transition-duration: 0.15s; }
+/* On phones (no hover), a showcase card in the middle of the screen gets the hover look */
+@media (hover: none) {
+  .card[data-active="true"] {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--c-accent) 55%, var(--c-line));
+    box-shadow: 0 14px 32px -14px color-mix(in srgb, var(--c-accent) 40%, transparent);
+  }
+}
 
 /* Buttons and chips squish when pressed */
 .press { transition: transform 0.4s var(--spring), border-color 0.2s, color 0.2s, background-color 0.2s; }

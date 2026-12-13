@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { LuArrowUpRight, LuPlay, LuX } from 'react-icons/lu'
 import { projects } from '../data/profile.js'
@@ -23,6 +23,23 @@ function useImageExists(src) {
     img.src = asset(src)
   }, [src])
   return src ? ok : false
+}
+
+// Phones have no hover, so on touch screens a card "hovers" itself
+// while it sits in the middle of the screen.
+function useTouchActive() {
+  const ref = useRef(null)
+  const [active, setActive] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !window.matchMedia('(hover: none)').matches) return
+    const io = new IntersectionObserver(([e]) => setActive(e.isIntersecting), {
+      rootMargin: '-35% 0px -35% 0px',
+    })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return [ref, active]
 }
 
 function Links({ p }) {
@@ -89,10 +106,11 @@ function Showcase({ p, n }) {
   const live = liveUrl(p)
   const [open, setOpen] = useState(false)
   const hasPhone = useImageExists(mobileOf(p.image))
+  const [ref, active] = useTouchActive()
   return (
-    <li className="card group grid overflow-hidden rounded-2xl border border-line bg-surface md:grid-cols-[1fr_1.15fr]">
+    <li ref={ref} data-active={active} className="card group grid overflow-hidden rounded-2xl border border-line bg-surface md:grid-cols-[1fr_1.15fr]">
       <div className="flex flex-col p-5 sm:p-6">
-        <span className="font-mono text-xs text-muted transition-colors group-hover:text-accent-ink">{n} · featured</span>
+        <span className="font-mono text-xs text-muted transition-colors group-hover:text-accent-ink group-data-[active=true]:text-accent-ink">{n} · featured</span>
         <h3 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">{p.title}</h3>
         <p className="mt-1 font-mono text-xs text-accent-ink">{p.tag}</p>
         <p className="mt-3 text-sm leading-relaxed text-muted">{p.description}</p>
@@ -112,7 +130,7 @@ function Showcase({ p, n }) {
 
       {/* desktop screenshot in a browser frame, phone screenshot overlapping it */}
       <div className="relative h-[260px] overflow-hidden bg-bg/60 px-5 pt-5 sm:h-[320px] md:h-auto md:min-h-[320px] md:px-6 md:pt-6">
-        <div className="absolute inset-x-5 bottom-0 top-5 translate-y-3 overflow-hidden rounded-t-xl border border-b-0 border-line bg-surface shadow-xl transition-transform duration-500 [transition-timing-function:var(--spring)] group-hover:translate-y-0 md:inset-x-6 md:top-6">
+        <div className="absolute inset-x-5 bottom-0 top-5 translate-y-3 overflow-hidden rounded-t-xl border border-b-0 border-line bg-surface shadow-xl transition-transform duration-500 [transition-timing-function:var(--spring)] group-hover:translate-y-0 group-data-[active=true]:translate-y-0 md:inset-x-6 md:top-6">
           <div className="flex gap-1.5 border-b border-line px-3 py-2">
             <span className="size-2 rounded-full bg-muted/40" />
             <span className="size-2 rounded-full bg-muted/40" />
@@ -125,7 +143,7 @@ function Showcase({ p, n }) {
             src={asset(mobileOf(p.image))}
             alt={`${p.title} on a phone`}
             loading="lazy"
-            className="absolute -bottom-10 right-4 w-[28%] max-w-[140px] rotate-[4deg] rounded-[18px] border-[4px] border-[#1d1d1d] shadow-2xl transition-transform duration-500 [transition-timing-function:var(--spring)] group-hover:-translate-y-4 group-hover:rotate-0 sm:right-8"
+            className="absolute -bottom-10 right-4 w-[28%] max-w-[140px] rotate-[4deg] rounded-[18px] border-[4px] border-[#1d1d1d] shadow-2xl transition-transform duration-500 [transition-timing-function:var(--spring)] group-hover:-translate-y-4 group-data-[active=true]:-translate-y-4 group-hover:rotate-0 group-data-[active=true]:rotate-0 sm:right-8"
           />
         )}
       </div>
@@ -137,18 +155,19 @@ function Showcase({ p, n }) {
 
 function PhoneShowcase({ p, n }) {
   const shots = p.screens.slice(0, 3)
+  const [ref, active] = useTouchActive()
   // middle phone in front, the others fanned out behind it
   const pose = shots.length === 1 ? [''] : shots.length === 2
-    ? ['-rotate-6 -translate-x-[38%] group-hover:-translate-x-[48%] group-hover:-rotate-[9deg]', 'rotate-6 translate-x-[38%] group-hover:translate-x-[48%] group-hover:rotate-[9deg]']
+    ? ['-rotate-6 -translate-x-[38%] group-hover:-translate-x-[48%] group-data-[active=true]:-translate-x-[48%] group-hover:-rotate-[9deg] group-data-[active=true]:-rotate-[9deg]', 'rotate-6 translate-x-[38%] group-hover:translate-x-[48%] group-data-[active=true]:translate-x-[48%] group-hover:rotate-[9deg] group-data-[active=true]:rotate-[9deg]']
     : [
-        '-rotate-[8deg] -translate-x-[62%] translate-y-4 group-hover:-translate-x-[78%] group-hover:-rotate-[12deg]',
-        'z-10 group-hover:-translate-y-2',
-        'rotate-[8deg] translate-x-[62%] translate-y-4 group-hover:translate-x-[78%] group-hover:rotate-[12deg]',
+        '-rotate-[8deg] -translate-x-[62%] translate-y-4 group-hover:-translate-x-[78%] group-data-[active=true]:-translate-x-[78%] group-hover:-rotate-[12deg] group-data-[active=true]:-rotate-[12deg]',
+        'z-10 group-hover:-translate-y-2 group-data-[active=true]:-translate-y-2',
+        'rotate-[8deg] translate-x-[62%] translate-y-4 group-hover:translate-x-[78%] group-data-[active=true]:translate-x-[78%] group-hover:rotate-[12deg] group-data-[active=true]:rotate-[12deg]',
       ]
   return (
-    <li className="card group grid overflow-hidden rounded-2xl border border-line bg-surface md:grid-cols-[1fr_1.15fr]">
+    <li ref={ref} data-active={active} className="card group grid overflow-hidden rounded-2xl border border-line bg-surface md:grid-cols-[1fr_1.15fr]">
       <div className="flex flex-col p-5 sm:p-6">
-        <span className="font-mono text-xs text-muted transition-colors group-hover:text-accent-ink">{n} · featured</span>
+        <span className="font-mono text-xs text-muted transition-colors group-hover:text-accent-ink group-data-[active=true]:text-accent-ink">{n} · featured</span>
         <h3 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">{p.title}</h3>
         <p className="mt-1 font-mono text-xs text-accent-ink">{p.tag}</p>
         <p className="mt-3 text-sm leading-relaxed text-muted">{p.description}</p>
@@ -174,9 +193,9 @@ function PhoneShowcase({ p, n }) {
 function Compact({ p, n }) {
   return (
     <li className="card group grid gap-x-5 gap-y-2 rounded-2xl border border-line bg-surface p-4 sm:grid-cols-[2.5rem_1fr_auto] sm:items-start sm:p-5">
-      <span className="font-mono text-xs text-muted transition-colors group-hover:text-accent-ink sm:pt-1">{n}</span>
+      <span className="font-mono text-xs text-muted transition-colors group-hover:text-accent-ink group-data-[active=true]:text-accent-ink sm:pt-1">{n}</span>
       <div className="min-w-0">
-        <h3 className="text-base font-semibold leading-snug tracking-tight transition-colors group-hover:text-accent-ink sm:text-lg">{p.title}</h3>
+        <h3 className="text-base font-semibold leading-snug tracking-tight transition-colors group-hover:text-accent-ink group-data-[active=true]:text-accent-ink sm:text-lg">{p.title}</h3>
         <p className="mt-1 font-mono text-xs text-accent-ink">{p.tag}</p>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{p.description}</p>
       </div>
