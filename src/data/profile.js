@@ -148,6 +148,6 @@ export const contact = {
 // ---- AI chat (front-end only; the Gemini key never lives here) ----
 export const chat = {
   greeting:
-    "Hi! I'm Kyle's chatbot. I answer from my portfolio, so ask me about my projects, skills, or what I'm learning right now.",
+    "Hi! I'm Kyle's chatbot. Just visiting? Feel free to try me, ask about my projects, skills or life off the screen.\n\nHave an inquiry? Leave your name and email here so the real me can message you.\n\nHeads up: this chat is recorded and sent to me.",
   suggestions: ['What are you learning now?', "What's your stack?", 'Tell me about your capstone'],
 }
