@@ -15,7 +15,7 @@ export const cover = {
   // The last line is drawn in gold
   headline: ['I can make', 'it happen.'],
   overview:
-    'I stopped school once. Moving to Bulacan is where I found my footing, and now I study Computer Science at UST-Legazpi. Off the screen, I run with Team Ginishers and spend every December on the line at Mister Donut.',
+    'CS student at UST-Legazpi. I run with Team Ginishers, and every December I work part-time at Mister Donut.',
   more: 'My story',
 }
 
