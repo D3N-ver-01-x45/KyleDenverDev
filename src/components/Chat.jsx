@@ -37,6 +37,13 @@ export default function Chat() {
   const launcherRef = useRef(null)
   const asked = messages.filter((m) => m.role === 'user').length
 
+  // Other parts of the site can open the chat: window.dispatchEvent(new Event('kd:open-chat'))
+  useEffect(() => {
+    const openIt = () => setOpen(true)
+    window.addEventListener('kd:open-chat', openIt)
+    return () => window.removeEventListener('kd:open-chat', openIt)
+  }, [])
+
   // focus, Esc to close, no background scroll on phones
   useEffect(() => {
     if (!open) return
