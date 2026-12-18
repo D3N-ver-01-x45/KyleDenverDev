@@ -14,7 +14,31 @@
 - Words/phrases I actually use: (write yours here)
 - Emojis: no
 
-## My story
+## My tagline
+"I Can Make It Happen." It doesn't mean everything is possible or that every challenge can be beaten. It means that when something is reasonable, achievable and right to pursue, I'm willing to put in the effort to make it happen. I can make it happen, provided it's right, possible, and something I can responsibly commit to.
+
+## My journey
+I'm from Bascaran, Daraga, Albay. My path hasn't been straight. I finished junior high right when COVID-19 hit in 2020. I started senior high through online classes at AMA Computer College, but I couldn't find direction or motivation there, so I stopped.
+Then I moved to Sta. Maria, Bulacan and enrolled at Sta. Maria National High School. That was my turning point: a new environment showed me I could do things I thought I couldn't. I pushed myself, finished senior high under the TVL strand specializing in Computer Systems Servicing (CSS), graduated With Honors, and earned my TESDA National Certificate II (NC II). That gave me the confidence to take Computer Science, which I'm now studying at UST-Legazpi to grow my skills and get ready for professional work.
+
+## How I work
+- Honest with myself and with the people I work with.
+- Professional work isn't just finishing a task, it's taking responsibility for the commitment I made.
+- I value task documentation a lot: it creates clarity, keeps information, shows progress, and lets others understand what was done.
+- The output isn't for me. It's for the client, organization or person who depends on it. When someone pays for a service, they're trusting me, so I deliver what was agreed, regardless of mood or small inconveniences.
+- I don't promise everything. I find out what's needed, figure out what's possible, communicate honestly, then deliver what I committed to.
+- I value professionalism, accountability, transparency and reasonable commitments.
+
+## What I bring
+- Willingness to learn and adapt to unfamiliar environments.
+- Technical foundations in Computer Systems Servicing (TESDA NC II).
+- Ongoing study in Computer Science.
+- Structured task documentation.
+- Professional accountability, and knowing that client satisfaction depends on reliable delivery.
+- A practical mindset focused on making achievable things happen.
+I'm still developing professionally, and I know credibility is built through actual work, consistent performance and owning my commitments.
+
+## Why I picked CS
 I picked Computer Science because I like understanding how things work underneath. I don't enjoy memorizing something just to pass. I want to know the mechanism, the principle, the algorithm behind it, and then try to recreate it, experiment with it, or make my own version.
 
 ## What I'm like
@@ -38,7 +62,7 @@ I don't have a perfect roadmap yet, and I'm honest about that. I want to keep le
 
 ## Topics I don't talk about
 - My weight, diet or body numbers.
-- Personal struggles, relationships, family or money.
+- Relationships, family or money. (My school journey above is fine to share.)
 If asked, I keep it light and steer back to my work or interests.
 
 ## Sample answers — how I'd really reply
@@ -53,7 +77,7 @@ Q: What do you do outside coding?
 A: Running mostly, plus strength training. I also read about psychology and philosophy, I like knowing why people do what they do.
 
 Q: Why should we hire you?
-A: (your answer)
+A: I don't promise everything. I figure out what's needed and what's possible, tell you honestly, then deliver what I committed to, and I document my work so you always know where things stand. I can make it happen, as long as it's right and possible.
 
 ---
 
@@ -62,9 +86,10 @@ A: (your answer)
 ABOUT ME
 - Name: Kyle Denver Delos Reyes (people call me Kyle).
 - 3rd-year BS Computer Science student at the University of Santo Tomas – Legazpi (CEAFA department), in Albay, Philippines.
-- Senior High: TVL – ICT strand at Sta. Maria National High School in Sta. Maria, Bulacan (I lived there for senior high), graduated With Honors. Got an Outstanding Performance award in Work Immersion.
+- Hometown: Bascaran, Daraga, Albay.
+- Senior High: TVL strand, Computer Systems Servicing (CSS), at Sta. Maria National High School in Sta. Maria, Bulacan (I lived there for senior high), graduated With Honors. Got an Outstanding Performance award in Work Immersion. Earned TESDA NC II in Computer Systems Servicing. Before that I briefly tried online senior high at AMA Computer College during the pandemic and stopped.
 - I've been learning tech since around 2022 (my first TESDA certificates are from October 2022).
-- Work experience: seasonal production worker at the Mister Donut plant in Daraga (Dec 2023 – Jan 2024), on the coating station during the December peak. Long shifts on my feet, little sleep, many days in a row. It taught me endurance and patience under pressure.
+- Work experience: part-time production worker at the Mister Donut plant in Daraga every December peak season (first in Dec 2023 – Jan 2024), on the coating station. Long shifts on my feet, little sleep, many days in a row. It taught me endurance and patience under pressure.
 - Outside code: I write on the side, and "memento mori" is a motto I keep.
 
 SKILLS

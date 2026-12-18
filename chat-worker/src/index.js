@@ -1,12 +1,23 @@
 // Kyle's portfolio chat — a tiny proxy between the website and Gemini.
 // The Gemini key is a Cloudflare secret (GEMINI_API_KEY); it never reaches the browser.
 import { SYSTEM_PROMPT } from './knowledge.js'
+import { sendSummary } from './summary.js'
 
 const MAX_TURNS = 12 // conversation turns sent to Gemini
 const MAX_CHARS = 600 // per message
 const RATE = { max: 8, windowMs: 60_000 } // per visitor IP, best effort
 
 const hits = new Map()
+const sums = new Map()
+// at most 4 summary emails per visitor IP per 10 minutes
+function summaryLimited(ip) {
+  const now = Date.now()
+  const recent = (sums.get(ip) || []).filter((t) => now - t < 600_000)
+  recent.push(now)
+  sums.set(ip, recent)
+  if (sums.size > 5000) sums.clear()
+  return recent.length > 4
+}
 function rateLimited(ip) {
   const now = Date.now()
   const recent = (hits.get(ip) || []).filter((t) => now - t < RATE.windowMs)
@@ -34,7 +45,7 @@ function toContents(messages) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const origin = request.headers.get('Origin') || ''
     const allowed = (env.ALLOWED_ORIGINS || '')
       .split(',')
@@ -60,9 +71,16 @@ export default {
 
     let body
     try {
-      body = await request.json()
+      body = JSON.parse(await request.text())
     } catch {
       return json({ error: 'Bad request' }, 400)
+    }
+
+    // End of a conversation: summarize it and email it to Kyle (runs after we reply).
+    if (body && body.type === 'summary') {
+      if (summaryLimited(ip)) return json({ ok: false, error: 'Too many summaries' }, 429)
+      ctx.waitUntil(sendSummary(body, env, request).catch((err) => console.log('summary failed', String(err))))
+      return json({ ok: true }, 202)
     }
     const contents = toContents(body && body.messages)
     if (!contents.length) return json({ error: 'Ask me something first.' }, 400)

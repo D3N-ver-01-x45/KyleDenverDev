@@ -346,61 +346,18 @@ body {
   .dark .cover-copy { box-shadow: 0 -12px 30px -18px rgb(0 0 0 / 0.7), inset 1px 1px 0 rgb(255 255 255 / 0.06); }
 }
 
-/* ---- album decks ---- */
-.deck { -webkit-tap-highlight-color: transparent; }
-.deck-layer {
-  position: absolute;
-  inset: 0;
-  display: block;
-  border-radius: 22px;
-  transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg));
-  transition: transform 0.55s var(--spring), box-shadow 0.35s;
-}
-.card-back {
-  background:
-    repeating-linear-gradient(45deg, transparent 0 9px, rgb(212 169 86 / 0.16) 9px 10px),
-    #14233d;
-  border: 1px solid rgb(212 169 86 / 0.45);
-  box-shadow: 0 10px 24px -14px rgb(16 28 51 / 0.6);
-}
-.deck-top { --r: 0deg; }
-@media (hover: hover) {
-  .deck:hover .deck-layer { transform: translate(var(--fx, 0), var(--fy, 0)) rotate(var(--fr, 0deg)); }
-}
-.deck[aria-expanded="true"] .deck-layer { transform: translate(var(--fx, 0), var(--fy, 0)) rotate(var(--fr, 0deg)); }
-.deck[aria-expanded="true"] .deck-top { box-shadow: 0 0 0 2px var(--c-accent), 0 22px 40px -18px color-mix(in srgb, var(--c-ink) 50%, transparent); }
-.deck:active .deck-top { transform: scale(0.97); transition-duration: 0.12s; }
-
-/* cards dealt out of the deck, one after another */
-@keyframes deal {
-  from { opacity: 0; transform: translate(-36px, -28px) rotate(-10deg) scale(0.92); }
+/* ---- album: one swipeable deck ---- */
+.swipe-card { will-change: transform; -webkit-tap-highlight-color: transparent; }
+@keyframes swipe-enter {
+  from { opacity: 0; transform: translateY(-28px) scale(1.06) rotate(-4deg); }
   to { opacity: 1; transform: none; }
 }
-.deal { animation: deal 0.65s var(--spring) backwards; animation-delay: calc(var(--i, 0) * 90ms + 60ms); }
-@keyframes spread-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-.spread { animation: spread-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.swipe-enter { animation: swipe-enter 0.5s var(--spring) both; }
 
-/* flip: photo on the front, the story on the back */
-.flip { perspective: 1200px; -webkit-tap-highlight-color: transparent; }
-.flip-inner {
-  position: relative;
-  aspect-ratio: 3 / 4;
-  transform-style: preserve-3d;
-  transition: transform 0.75s var(--spring);
-}
-.flip[data-flipped="true"] .flip-inner { transform: rotateY(180deg); }
-@media (hover: hover) { .flip:hover .flip-inner { transform: translateY(-6px); } .flip[data-flipped="true"]:hover .flip-inner { transform: translateY(-6px) rotateY(180deg); } }
-.flip-face {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: 22px;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.flip-back { transform: rotateY(180deg); }
+/* ---- about me ---- */
+.life-card { border-radius: 24px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .deal, .spread, .cover-photo { animation: none !important; }
-  .deck-layer, .flip-inner { transition: none !important; }
+  .swipe-enter, .cover-photo { animation: none !important; }
+  .swipe-card { transition: none !important; }
 }

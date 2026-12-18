@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { LuSend, LuX } from 'react-icons/lu'
 import { chat, profile } from '../data/profile.js'
 import { asset, email } from '../lib/utils.js'
@@ -7,6 +7,7 @@ import { asset, email } from '../lib/utils.js'
 // The Gemini key lives ONLY in the Cloudflare Worker, never in this site.
 const CHAT_URL = import.meta.env.VITE_CHAT_URL || ''
 const MAX_QUESTIONS = 20
+const IDLE_MS = 4 * 60_000 // a chat quiet this long counts as ended
 
 // Plain text only: strip markdown the model might add.
 const clean = (t = '') =>
@@ -37,6 +38,55 @@ export default function Chat() {
   const launcherRef = useRef(null)
   const asked = messages.filter((m) => m.role === 'user').length
 
+  // ---- end of chat: the worker summarizes the thread and emails it to Kyle ----
+  const messagesRef = useRef(messages)
+  const sentUpTo = useRef(0) // visitor questions already emailed
+  useEffect(() => {
+    messagesRef.current = messages
+  }, [messages])
+
+  const sendSummary = useCallback(() => {
+    const msgs = messagesRef.current
+    const questions = msgs.filter((m) => m.role === 'user').length
+    if (!CHAT_URL || questions === 0 || questions <= sentUpTo.current) return
+    const continued = sentUpTo.current > 0
+    sentUpTo.current = questions
+    const body = JSON.stringify({
+      type: 'summary',
+      continued,
+      page: window.location.hash.startsWith('#/life') ? 'life' : 'dev',
+      messages: msgs
+        .slice(1)
+        .filter((m) => !m.error)
+        .slice(-40)
+        .map((m) => ({ role: m.role, text: m.text })),
+    })
+    // text/plain + keepalive: still delivered if the visitor is closing the tab
+    try {
+      fetch(CHAT_URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body }).catch(() => {})
+    } catch {
+      navigator.sendBeacon?.(CHAT_URL, new Blob([body], { type: 'text/plain' }))
+    }
+  }, [])
+
+  // leaving the page or switching away ends the chat
+  useEffect(() => {
+    const onHide = () => document.visibilityState === 'hidden' && sendSummary()
+    document.addEventListener('visibilitychange', onHide)
+    window.addEventListener('pagehide', sendSummary)
+    return () => {
+      document.removeEventListener('visibilitychange', onHide)
+      window.removeEventListener('pagehide', sendSummary)
+    }
+  }, [sendSummary])
+
+  // a few quiet minutes also ends it
+  useEffect(() => {
+    if (busy || !messages.some((m) => m.role === 'user')) return
+    const t = setTimeout(sendSummary, IDLE_MS)
+    return () => clearTimeout(t)
+  }, [messages, busy, sendSummary])
+
   // Other parts of the site can open the chat: window.dispatchEvent(new Event('kd:open-chat'))
   useEffect(() => {
     const openIt = () => setOpen(true)
@@ -48,7 +98,11 @@ export default function Chat() {
   useEffect(() => {
     if (!open) return
     inputRef.current?.focus({ preventScroll: true })
-    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      sendSummary()
+    }
     window.addEventListener('keydown', onKey)
     const small = window.matchMedia('(max-width: 639px)').matches
     if (small) document.body.style.overflow = 'hidden'
@@ -56,7 +110,7 @@ export default function Chat() {
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
     }
-  }, [open])
+  }, [open, sendSummary])
 
   useEffect(() => {
     const el = listRef.current
@@ -65,6 +119,7 @@ export default function Chat() {
 
   const close = () => {
     setOpen(false)
+    sendSummary()
     setTimeout(() => launcherRef.current?.focus({ preventScroll: true }), 0)
   }
 
@@ -119,20 +174,20 @@ export default function Chat() {
         ref={launcherRef}
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Kyle Denver at your service — chat with the AI version of Kyle"
+        aria-label="Kyle Denver at your service — chat with me"
         className="group fixed bottom-5 right-4 z-50 flex items-center gap-3 rounded-full transition-transform hover:-translate-y-0.5 sm:bottom-6 sm:right-6 sm:border sm:border-line sm:bg-surface sm:py-1.5 sm:pl-1.5 sm:pr-5 sm:shadow-xl sm:shadow-black/25"
       >
         <span className="relative">
           <Face className="size-14 rounded-full shadow-lg shadow-black/30 ring-2 ring-accent sm:size-10 sm:shadow-none sm:ring-0" />
           <span className="absolute -bottom-0.5 -right-1 rounded-full bg-accent px-1.5 font-mono text-[10px] leading-4 text-on-accent sm:hidden">
-            AI
+            chat
           </span>
         </span>
         <span className="hidden flex-col items-start leading-tight sm:flex">
           <span className="flex items-center gap-1.5 text-sm font-medium">
             <span className="size-2 rounded-full bg-accent" /> Kyle Denver at your service
           </span>
-          <span className="text-[11px] text-muted">AI version · ask about my work</span>
+          <span className="text-[11px] text-muted">Chat with me · ask about my work</span>
         </span>
       </button>
     )
@@ -142,7 +197,7 @@ export default function Chat() {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Chat with the AI version of Kyle"
+      aria-label="Chat with Kyle"
       className="page-in fixed inset-0 z-50 flex flex-col overflow-hidden bg-surface sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[min(620px,calc(100dvh-48px))] sm:w-[380px] sm:rounded-[20px] sm:border sm:border-line sm:shadow-2xl sm:shadow-black/40"
     >
       <div className="flex items-center gap-3 border-b border-line px-4 pb-3.5 pt-[max(14px,env(safe-area-inset-top))]">
@@ -150,7 +205,7 @@ export default function Chat() {
         <div className="min-w-0 flex-1">
           <p className="flex items-center gap-2 font-medium">
             Kyle Denver
-            <span className="rounded-full border border-accent px-2 py-px font-mono text-[10px] text-accent-ink">AI version</span>
+            <span className="rounded-full border border-accent px-2 py-px font-mono text-[10px] text-accent-ink">chatbot</span>
           </p>
           <p className="text-xs text-muted">Answers from my portfolio</p>
         </div>
@@ -182,7 +237,7 @@ export default function Chat() {
           ),
         )}
         {busy && (
-          <p className="typing w-fit rounded-2xl rounded-tl-md bg-surface px-4 py-3 text-lg leading-none text-muted" aria-label="Kyle's AI is typing">
+          <p className="typing w-fit rounded-2xl rounded-tl-md bg-surface px-4 py-3 text-lg leading-none text-muted" aria-label="Kyle is typing">
             <span>•</span>
             <span>•</span>
             <span>•</span>
@@ -232,7 +287,7 @@ export default function Chat() {
         </button>
       </form>
       <p className="px-4 pb-[max(12px,env(safe-area-inset-bottom))] text-center font-mono text-[10px] leading-relaxed text-muted">
-        AI can make mistakes · for offers or decisions, email the real me
+        Chatbot can make mistakes · chats are summarized and emailed to me
       </p>
     </div>
   )

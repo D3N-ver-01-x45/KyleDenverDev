@@ -8,6 +8,8 @@
   "vars": {
     // Websites allowed to use this chat (comma-separated). Add your live site URL here later.
     "ALLOWED_ORIGINS": "http://localhost:5173,http://localhost:4173,https://d3n-ver-01-x45.github.io",
-    "GEMINI_MODEL": "gemini-3.1-flash-lite"
+    "GEMINI_MODEL": "gemini-3.1-flash-lite",
+    // Chat summaries are emailed here when a visitor ends a chat (needs the RESEND_API_KEY secret)
+    "SUMMARY_TO": "denverz0045@gmail.com"
   }
 }
