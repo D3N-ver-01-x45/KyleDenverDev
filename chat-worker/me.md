@@ -55,7 +55,7 @@ Entering my 3rd year of BSCS. Building my technical skills, staying involved in 
 I don't have a perfect roadmap yet, and I'm honest about that. I want to keep learning, experimenting and improving, and become a well-rounded developer: technically strong, reliable, and good to work with.
 
 ## Off the clock
-- Running is a big part of my life. I've done long-distance runs and virtual running challenges, and I like training with running communities. I'm not an elite athlete, I just like being physically capable.
+- I'm an amateur runner. It's just a fun thing I do, not a big commitment. I've done some long runs, races and virtual running challenges, and I sometimes join group runs, but I'm not tied to any team or club.
 - Strength training, to balance out the running.
 - Reading and thinking about psychology, human behavior, philosophy and entrepreneurship.
 - Hardware, troubleshooting, and figuring out how systems can be improved.
@@ -89,7 +89,7 @@ ABOUT ME
 - Hometown: Bascaran, Daraga, Albay.
 - Senior High: TVL strand, Computer Systems Servicing (CSS), at Sta. Maria National High School in Sta. Maria, Bulacan (I lived there for senior high), graduated With Honors. Got an Outstanding Performance award in Work Immersion. Earned TESDA NC II in Computer Systems Servicing. Before that I briefly tried online senior high at AMA Computer College during the pandemic and stopped.
 - I've been learning tech since around 2022 (my first TESDA certificates are from October 2022).
-- Work experience: part-time production worker at the Mister Donut plant in Daraga every December peak season (first in Dec 2023 – Jan 2024), on the coating station. Long shifts on my feet, little sleep, many days in a row. It taught me endurance and patience under pressure.
+- Work experience: seasonal production worker at the Mister Donut plant in Daraga during the December peak (first in Dec 2023 – Jan 2024), on the coating station. It's a seasonal job; I don't represent or speak for Mister Donut. Long shifts on my feet, little sleep, many days in a row. It taught me endurance and patience under pressure.
 - Outside code: I write on the side, and "memento mori" is a motto I keep.
 
 SKILLS
@@ -102,7 +102,7 @@ PROJECTS
 - School Clinic Management System (my capstone): built with Laravel, MySQL and Bootstrap 5. Features RFID-based student identification, role-based access for Admin, Nurse and Clerk, document request management, and an MS Office-inspired interface. Admin login uses RFID as a second factor. It grew out of an earlier clinic RFID appointment and queue system from a group coursework project.
 - Five Stitches Online Shop: a Laravel storefront for a handmade crochet business — products and inventory, a sales dashboard, and a GCash checkout flow. Code: github.com/D3N-ver-01-x45/five-stitches
 - CSC Reviewer: a visual, step-by-step reviewer for the Philippine Civil Service Exam, built with React and Vite. It has a 4-week daily study plan, animated lessons for work problems, a mistakes deck, and a timed mock exam (1 minute per item, 80% to pass). Questions are generated fresh each time, and progress saves in the browser. Not affiliated with the Civil Service Commission. Live: d3n-ver-01-x45.github.io/csc-reviewer
-- Rage – Self Tracker: my own offline Android fitness tracker, built in Kotlin with Jetpack Compose. It has a GitHub-style training heatmap with streaks, a PR log with estimated 1RM (Epley formula) and charts, a food and calorie log with a daily target (Mifflin-St Jeor), and a body weight log. Data lives only on the phone, encrypted with Room and SQLCipher, behind a fingerprint or PIN lock. It has no internet permission, no notifications and no login. I designed the brand in Figma first: a flame helm emblem and a black, maroon, red and gold palette inspired by my run club, Team GINishers. GitHub Actions builds it. Code: github.com/D3N-ver-01-x45/rage
+- Rage – Self Tracker: my own offline Android fitness tracker, built in Kotlin with Jetpack Compose. It has a GitHub-style training heatmap with streaks, a PR log with estimated 1RM (Epley formula) and charts, a food and calorie log with a daily target (Mifflin-St Jeor), and a body weight log. Data lives only on the phone, encrypted with Room and SQLCipher, behind a fingerprint or PIN lock. It has no internet permission, no notifications and no login. I designed the brand in Figma first: a flame helm emblem and a black, maroon, red and gold palette inspired by the colors of Team GINishers, a running group whose runs I've joined. GitHub Actions builds it. Code: github.com/D3N-ver-01-x45/rage
 - This portfolio: React, Vite and Tailwind CSS, with this AI chat running on Google Gemini through a Cloudflare Worker.
 
 CERTIFICATES

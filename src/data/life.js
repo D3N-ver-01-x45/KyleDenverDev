@@ -15,7 +15,7 @@ export const cover = {
   // The last line is drawn in gold
   headline: ['I can make', 'it happen.'],
   overview:
-    'CS student at UST-Legazpi. I run with Team Ginishers, and every December I work part-time at Mister Donut.',
+    'CS student at UST-Legazpi. Amateur runner, just for fun. Every December, I take a seasonal job as a production worker at Mister Donut.',
   more: 'My story',
 }
 
@@ -78,8 +78,8 @@ export const cards = [
   {
     src: 'images/life/group-run-daraga.jpg',
     alt: 'Large group of runners under a green arch in front of the Daraga municipal hall',
-    title: 'Night run with Team Ginishers',
-    meta: 'Daraga',
+    title: 'Night run in Daraga',
+    meta: 'Group night run',
   },
   {
     src: 'images/life/group-run-legazpi.jpg',
