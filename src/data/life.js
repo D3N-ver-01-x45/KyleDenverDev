@@ -11,11 +11,12 @@ export const cover = {
   photo: 'images/life/kyle-cover.png',
   photoAlt: 'Kyle in a red cap and black tee, arms crossed',
   issue: ['Vol. 1 · 2026', 'The Life Issue', 'Legazpi, Albay'],
-  kicker: 'The life side',
+  kicker: 'Kyle Denver · Daraga, Albay',
   // The last line is drawn in gold
-  headline: ['Built on code.', 'Tested on', 'the road.'],
+  headline: ['I can make', 'it happen.'],
   overview:
-    'Outside of code, I run, mostly with Team Ginishers around Legazpi and Daraga. Every December, I also work part-time as a production worker at Mister Donut. The rest is in the album.',
+    'I stopped school once. Moving to Bulacan is where I found my footing, and now I study Computer Science at UST-Legazpi. Off the screen, I run with Team Ginishers and spend every December on the line at Mister Donut.',
+  more: 'My story',
 }
 
 // "About me", shown right under the cover. The longer version lives in chat-worker/me.md for the chatbot.
@@ -26,7 +27,8 @@ export const about = {
     'My path was not a straight line. When the pandemic hit after junior high, online senior high did not work for me, and I stopped.',
     'Moving to Sta. Maria, Bulacan changed that. I finished senior high under TVL – Computer Systems Servicing and earned my TESDA NC II, which showed me I could do more than I expected. That is why I chose Computer Science.',
   ],
-  tagline: 'I can make it happen.',
+  taglineTitle: 'What my tagline means',
+  tagline: 'I can make it happen, as long as it’s right, possible, and something I can responsibly commit to.',
   taglineNote:
     'Not that everything is possible. When something is reasonable, achievable and right to pursue, I put in the effort to make it happen.',
   approach: [

@@ -1,5 +1,5 @@
 import '@fontsource-variable/inter'
-import { LuArrowDown, LuArrowUpRight, LuCheck, LuMessageCircle } from 'react-icons/lu'
+import { LuArrowDown, LuArrowUpRight, LuCheck } from 'react-icons/lu'
 import Nav from '../components/Nav.jsx'
 import SwipeDeck from '../components/SwipeDeck.jsx'
 import { Footer } from '../components/Contact.jsx'
@@ -8,10 +8,7 @@ import { cover, about, album, cards, links } from '../data/life.js'
 
 // Life side: a magazine-style cover, About me, then the album as one swipeable deck of cards.
 
-const openChat = () => window.dispatchEvent(new Event('kd:open-chat'))
-
 function Cover() {
-  const [l1, l2, l3] = cover.headline
   return (
     <section id="top" className="border-b border-line">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
@@ -43,24 +40,29 @@ function Cover() {
               <span className="h-px w-10 bg-accent" aria-hidden="true" />
               {cover.kicker}
             </p>
-            <h1 className="mt-5 text-[clamp(2.6rem,5.4vw,4.75rem)] font-semibold leading-[1.03] tracking-[-0.04em]">
-              {l1}
-              <br />
-              {l2}
-              <br />
-              <span className="text-accent-ink">{l3}</span>
+            <h1 className="mt-5 text-[clamp(2.9rem,6vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.045em]">
+              {cover.headline.map((line, i) =>
+                i === cover.headline.length - 1 ? (
+                  <span key={line} className="block text-accent-ink">
+                    {line}
+                  </span>
+                ) : (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ),
+              )}
             </h1>
             <p className="mt-6 max-w-[30rem] text-[17px] leading-[1.55] tracking-[-0.01em] text-muted sm:text-[19px]">
               {cover.overview}
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <button type="button" onClick={() => scrollToId('album')} className="btn-clay btn-primary press">
-                Open the album <LuArrowDown className="size-[18px]" />
-              </button>
-              <button type="button" onClick={openChat} className="btn-clay press">
-                Chat with me <LuMessageCircle className="size-[18px] text-accent-ink" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => scrollToId('about')}
+              className="press mt-8 inline-flex items-center gap-2 text-[16px] font-medium text-accent-ink"
+            >
+              {cover.more} <LuArrowDown className="size-[18px]" />
+            </button>
           </div>
         </div>
       </div>
@@ -92,8 +94,8 @@ function About() {
           ))}
         </div>
         <figure className="clay life-card self-start p-7 sm:p-8">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-accent-ink">My tagline</p>
-          <blockquote className="mt-4 text-[clamp(2rem,4vw,2.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-accent-ink">{about.taglineTitle}</p>
+          <blockquote className="mt-4 text-[clamp(1.5rem,2.6vw,1.9rem)] font-semibold leading-[1.2] tracking-[-0.03em]">
             “{about.tagline}”
           </blockquote>
           <figcaption className="mt-4 text-[16px] leading-[1.55] text-muted">{about.taglineNote}</figcaption>
