@@ -266,8 +266,32 @@ body {
 @keyframes chat-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.12); } }
 .chat-in { animation: chat-in 0.45s var(--spring) both; }
 .chat-out { animation: chat-out 0.22s cubic-bezier(0.5, 0, 0.75, 0) both; }
-@keyframes tip-in { from { opacity: 0; transform: translateY(-50%) scale(0.85); } to { opacity: 1; transform: translateY(-50%) scale(1); } }
-.chat-tip { animation: tip-in 0.4s var(--spring) both; }
+/* Comic speech bubble above the chat head: thick outline, tail pointing down at the bubble */
+@keyframes comic-in { from { opacity: 0; transform: scale(0.6) rotate(-6deg); } to { opacity: 1; transform: rotate(-2deg); } }
+.comic-tip {
+  color: #14233d;
+  background: #fffdf7;
+  border: 2.5px solid #14233d;
+  border-radius: 18px;
+  box-shadow: 4px 4px 0 var(--c-accent);
+  transform: rotate(-2deg);
+  animation: comic-in 0.45s var(--spring) both;
+}
+.comic-tip-right { transform-origin: 85% 120%; }
+.comic-tip-left { transform-origin: 15% 120%; }
+.comic-tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  width: 16px;
+  height: 16px;
+  background: #fffdf7;
+  border-right: 2.5px solid #14233d;
+  border-bottom: 2.5px solid #14233d;
+  transform: translateY(-8px) rotate(45deg) skew(8deg, 8deg);
+}
+.comic-tip-right::after { right: 20px; }
+.comic-tip-left::after { left: 20px; }
 
 /* Respect "reduce motion" */
 @media (prefers-reduced-motion: reduce) {
@@ -280,7 +304,7 @@ body {
   .reveal { opacity: 1; }
   .card, .press, .card:hover, .press:hover, .press:active, .card:active { transform: none !important; }
   .reveal.is-in .stagger > *, .group:hover .hop, .reveal.is-in .gh-cell, .float,
-  .chat-bubble-face, .chat-spark, .chat-in, .chat-out, .chat-tip { animation: none !important; }
+  .chat-bubble-face, .chat-spark, .chat-in, .chat-out, .comic-tip { animation: none !important; }
 }
 
 

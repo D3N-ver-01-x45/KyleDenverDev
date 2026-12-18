@@ -7,6 +7,9 @@ import { useEffect, useRef, useState } from 'react'
 const SIZE = 60
 const EDGE = 16
 const BURST_MS = 280
+// the comic speech bubble types these out, one after another
+const LINES = ['Chat with me!', "I'm here right now.", 'Hey, you there?', 'Kyle Denver at your service.']
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 const clampPos = ({ x, y }) => {
   const w = window.innerWidth
@@ -25,7 +28,7 @@ const defaultPos = () => snap({ x: window.innerWidth, y: window.innerHeight - SI
 export default function ChatBubble({ pos, setPos, onOpen, returning, face }) {
   const [drag, setDrag] = useState(null) // live position while dragging
   const [burst, setBurst] = useState(false)
-  const [tip, setTip] = useState(false)
+  const [tip, setTip] = useState(null) // text typed so far, null = hidden
   const start = useRef(null)
   const btn = useRef(null)
   const p = drag || pos || defaultPos()
@@ -37,7 +40,7 @@ export default function ChatBubble({ pos, setPos, onOpen, returning, face }) {
     return () => window.removeEventListener('resize', onResize)
   }, [setPos])
 
-  // a little "Chat with me" note pops out once per visit
+  // a comic speech bubble types a few lines next to the chat head, once per visit
   useEffect(() => {
     let seen = false
     try {
@@ -46,16 +49,39 @@ export default function ChatBubble({ pos, setPos, onOpen, returning, face }) {
       /* private mode */
     }
     if (seen || returning) return
-    const show = setTimeout(() => setTip(true), 2500)
-    const hide = setTimeout(() => setTip(false), 9000)
+    let alive = true
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ;(async () => {
+      await sleep(2200)
+      for (let round = 0; round < 2 && alive; round++) {
+        for (const line of LINES) {
+          if (still) {
+            setTip(line)
+            await sleep(2600)
+            continue
+          }
+          for (let k = 1; k <= line.length && alive; k++) {
+            setTip(line.slice(0, k))
+            await sleep(55)
+          }
+          await sleep(1700)
+          for (let k = line.length - 1; k >= 0 && alive; k--) {
+            setTip(line.slice(0, k))
+            await sleep(22)
+          }
+          await sleep(300)
+          if (!alive) return
+        }
+      }
+      if (alive) setTip(null)
+    })()
     return () => {
-      clearTimeout(show)
-      clearTimeout(hide)
+      alive = false
     }
   }, [returning])
 
   const hideTip = () => {
-    setTip(false)
+    setTip(null)
     try {
       sessionStorage.setItem('kd-chat-tip', '1')
     } catch {
@@ -106,15 +132,19 @@ export default function ChatBubble({ pos, setPos, onOpen, returning, face }) {
         transition: drag ? 'none' : 'transform 0.5s var(--spring)',
       }}
     >
-      {tip && (
+      {tip !== null && (
         <button
           type="button"
           onClick={open}
-          className={`chat-tip absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium shadow-lg shadow-black/20 ${
-            onRight ? 'right-[calc(100%+12px)]' : 'left-[calc(100%+12px)]'
+          aria-label="Chat with Kyle"
+          className={`comic-tip absolute bottom-[calc(100%+14px)] min-h-[44px] whitespace-nowrap px-4 py-2.5 text-[15px] font-semibold ${
+            onRight ? 'right-0 comic-tip-right' : 'left-0 comic-tip-left'
           }`}
         >
-          Kyle Denver at your service
+          {tip}
+          <span className="blink ml-px font-normal text-accent-ink" aria-hidden="true">
+            |
+          </span>
         </button>
       )}
       <button

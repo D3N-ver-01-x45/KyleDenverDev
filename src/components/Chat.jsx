@@ -205,11 +205,13 @@ export default function Chat() {
 
   // grow the box out of the spot where the bubble burst
   const small = window.innerWidth < 640
-  const boxH = Math.min(620, window.innerHeight - 48)
+  const wide = window.innerWidth >= 1024
+  const boxW = wide ? 460 : 380
+  const boxH = Math.min(wide ? 760 : 620, window.innerHeight - 48)
   const originCss = origin
     ? small
       ? `${origin.x}px ${origin.y}px`
-      : `${origin.x - (window.innerWidth - 24 - 380)}px ${origin.y - (window.innerHeight - 24 - boxH)}px`
+      : `${origin.x - (window.innerWidth - 24 - boxW)}px ${origin.y - (window.innerHeight - 24 - boxH)}px`
     : '100% 100%'
 
   return (
@@ -218,7 +220,7 @@ export default function Chat() {
       aria-modal="true"
       aria-label="Chat with Kyle"
       style={{ transformOrigin: originCss }}
-      className={`${closing ? 'chat-out' : 'chat-in'} fixed inset-0 z-50 flex flex-col overflow-hidden bg-surface sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[min(620px,calc(100dvh-48px))] sm:w-[380px] sm:rounded-[20px] sm:border sm:border-line sm:shadow-2xl sm:shadow-black/40`}
+      className={`${closing ? 'chat-out' : 'chat-in'} fixed inset-0 z-50 flex flex-col overflow-hidden bg-surface sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[min(620px,calc(100dvh-48px))] sm:w-[380px] lg:h-[min(760px,calc(100dvh-48px))] lg:w-[460px] sm:rounded-[20px] sm:border sm:border-line sm:shadow-2xl sm:shadow-black/40`}
     >
       <div className="flex items-center gap-3 border-b border-line px-4 pb-3.5 pt-[max(14px,env(safe-area-inset-top))]">
         <Face className="size-[38px] rounded-full" />
