@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { LuSend, LuX } from 'react-icons/lu'
 import { chat, profile } from '../data/profile.js'
 import { asset, email } from '../lib/utils.js'
+import ChatBubble from './ChatBubble.jsx'
 
 // Set in .env.local (dev) or GitHub secrets (deploy): VITE_CHAT_URL=https://your-worker.workers.dev
 // The Gemini key lives ONLY in the Cloudflare Worker, never in this site.
@@ -35,7 +36,11 @@ export default function Chat() {
   const [busy, setBusy] = useState(false)
   const listRef = useRef(null)
   const inputRef = useRef(null)
-  const launcherRef = useRef(null)
+  const [closing, setClosing] = useState(false) // chat box shrinking back into the bubble
+  const [returning, setReturning] = useState(false) // bubble popping back in
+  const [origin, setOrigin] = useState(null) // where the bubble burst, so the box grows from there
+  const [bubblePos, setBubblePos] = useState(null) // null = default spot, bottom right
+  const closeRef = useRef(() => {})
   const asked = messages.filter((m) => m.role === 'user').length
 
   // ---- end of chat: the worker summarizes the thread and emails it to Kyle ----
@@ -89,7 +94,10 @@ export default function Chat() {
 
   // Other parts of the site can open the chat: window.dispatchEvent(new Event('kd:open-chat'))
   useEffect(() => {
-    const openIt = () => setOpen(true)
+    const openIt = () => {
+      const b = document.getElementById('chat-bubble')?.getBoundingClientRect()
+      openChat(b ? { x: b.left + b.width / 2, y: b.top + b.height / 2 } : null)
+    }
     window.addEventListener('kd:open-chat', openIt)
     return () => window.removeEventListener('kd:open-chat', openIt)
   }, [])
@@ -99,9 +107,7 @@ export default function Chat() {
     if (!open) return
     inputRef.current?.focus({ preventScroll: true })
     const onKey = (e) => {
-      if (e.key !== 'Escape') return
-      setOpen(false)
-      sendSummary()
+      if (e.key === 'Escape') closeRef.current()
     }
     window.addEventListener('keydown', onKey)
     const small = window.matchMedia('(max-width: 639px)').matches
@@ -117,11 +123,28 @@ export default function Chat() {
     if (el) el.scrollTop = el.scrollHeight
   }, [messages, busy, open])
 
-  const close = () => {
-    setOpen(false)
-    sendSummary()
-    setTimeout(() => launcherRef.current?.focus({ preventScroll: true }), 0)
+  function openChat(o) {
+    setOrigin(o)
+    setReturning(false)
+    setClosing(false)
+    setOpen(true)
   }
+
+  // the box shrinks back toward the bubble, then the bubble pops back in
+  const close = () => {
+    if (closing) return
+    sendSummary()
+    setClosing(true)
+    setTimeout(() => {
+      setOpen(false)
+      setClosing(false)
+      setReturning(true)
+      setTimeout(() => document.getElementById('chat-bubble')?.focus({ preventScroll: true }), 60)
+    }, 220)
+  }
+  useEffect(() => {
+    closeRef.current = close
+  })
 
   const reply = (text, error = false) => setMessages((m) => [...m, { role: 'model', text, error }])
 
@@ -170,35 +193,32 @@ export default function Chat() {
 
   if (!open) {
     return (
-      <button
-        ref={launcherRef}
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label="Kyle Denver at your service — chat with me"
-        className="group fixed bottom-5 right-4 z-50 flex items-center gap-3 rounded-full transition-transform hover:-translate-y-0.5 sm:bottom-6 sm:right-6 sm:border sm:border-line sm:bg-surface sm:py-1.5 sm:pl-1.5 sm:pr-5 sm:shadow-xl sm:shadow-black/25"
-      >
-        <span className="relative">
-          <Face className="size-14 rounded-full shadow-lg shadow-black/30 ring-2 ring-accent sm:size-10 sm:shadow-none sm:ring-0" />
-          <span className="absolute -bottom-0.5 -right-1 rounded-full bg-accent px-1.5 font-mono text-[10px] leading-4 text-on-accent sm:hidden">
-            chat
-          </span>
-        </span>
-        <span className="hidden flex-col items-start leading-tight sm:flex">
-          <span className="flex items-center gap-1.5 text-sm font-medium">
-            <span className="size-2 rounded-full bg-accent" /> Kyle Denver at your service
-          </span>
-          <span className="text-[11px] text-muted">Chat with me · ask about my work</span>
-        </span>
-      </button>
+      <ChatBubble
+        pos={bubblePos}
+        setPos={setBubblePos}
+        onOpen={openChat}
+        returning={returning}
+        face={<Face className="size-full" />}
+      />
     )
   }
+
+  // grow the box out of the spot where the bubble burst
+  const small = window.innerWidth < 640
+  const boxH = Math.min(620, window.innerHeight - 48)
+  const originCss = origin
+    ? small
+      ? `${origin.x}px ${origin.y}px`
+      : `${origin.x - (window.innerWidth - 24 - 380)}px ${origin.y - (window.innerHeight - 24 - boxH)}px`
+    : '100% 100%'
 
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Chat with Kyle"
-      className="page-in fixed inset-0 z-50 flex flex-col overflow-hidden bg-surface sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[min(620px,calc(100dvh-48px))] sm:w-[380px] sm:rounded-[20px] sm:border sm:border-line sm:shadow-2xl sm:shadow-black/40"
+      style={{ transformOrigin: originCss }}
+      className={`${closing ? 'chat-out' : 'chat-in'} fixed inset-0 z-50 flex flex-col overflow-hidden bg-surface sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[min(620px,calc(100dvh-48px))] sm:w-[380px] sm:rounded-[20px] sm:border sm:border-line sm:shadow-2xl sm:shadow-black/40`}
     >
       <div className="flex items-center gap-3 border-b border-line px-4 pb-3.5 pt-[max(14px,env(safe-area-inset-top))]">
         <Face className="size-[38px] rounded-full" />
@@ -207,7 +227,7 @@ export default function Chat() {
             Kyle Denver
             <span className="rounded-full border border-accent px-2 py-px font-mono text-[10px] text-accent-ink">chatbot</span>
           </p>
-          <p className="text-xs text-muted">Answers from my portfolio</p>
+          <p className="text-xs text-muted">At your service · answers from my portfolio</p>
         </div>
         <button
           type="button"

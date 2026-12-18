@@ -234,6 +234,41 @@ body {
 }
 .float { animation: float 4s ease-in-out infinite; }
 
+/* ---------- Chat head (Messenger-style bubble) ---------- */
+@keyframes bubble-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes bubble-burst {
+  0% { transform: scale(1); opacity: 1; }
+  45% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(0.2); opacity: 0; }
+}
+@keyframes bubble-back {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+@keyframes spark {
+  from { transform: rotate(var(--a)) translateY(0) scale(1); opacity: 1; }
+  to { transform: rotate(var(--a)) translateY(-52px) scale(0.2); opacity: 0; }
+}
+.chat-bubble { -webkit-tap-highlight-color: transparent; }
+.chat-bubble.is-idle .chat-bubble-face { animation: bubble-bob 3.2s ease-in-out infinite; transition: transform 0.3s var(--spring); }
+@media (hover: hover) { .chat-bubble.is-idle:hover .chat-bubble-face { animation: none; transform: scale(1.08); } }
+.chat-bubble:active .chat-bubble-face { transform: scale(0.92); }
+.chat-bubble.is-bursting .chat-bubble-face { animation: bubble-burst 0.28s ease-in forwards; }
+.chat-bubble.is-returning .chat-bubble-face { animation: bubble-back 0.5s var(--spring) both; }
+.chat-spark {
+  position: absolute; left: 50%; top: 50%;
+  width: 8px; height: 8px; margin: -4px 0 0 -4px;
+  border-radius: 9999px; background: var(--c-accent);
+  animation: spark 0.45s ease-out forwards;
+}
+@keyframes chat-in { from { opacity: 0; transform: scale(0.12); } to { opacity: 1; transform: none; } }
+@keyframes chat-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.12); } }
+.chat-in { animation: chat-in 0.45s var(--spring) both; }
+.chat-out { animation: chat-out 0.22s cubic-bezier(0.5, 0, 0.75, 0) both; }
+@keyframes tip-in { from { opacity: 0; transform: translateY(-50%) scale(0.85); } to { opacity: 1; transform: translateY(-50%) scale(1); } }
+.chat-tip { animation: tip-in 0.4s var(--spring) both; }
+
 /* Respect "reduce motion" */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -244,7 +279,8 @@ body {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; }
   .card, .press, .card:hover, .press:hover, .press:active, .card:active { transform: none !important; }
-  .reveal.is-in .stagger > *, .group:hover .hop, .reveal.is-in .gh-cell, .float { animation: none !important; }
+  .reveal.is-in .stagger > *, .group:hover .hop, .reveal.is-in .gh-cell, .float,
+  .chat-bubble-face, .chat-spark, .chat-in, .chat-out, .chat-tip { animation: none !important; }
 }
 
 
