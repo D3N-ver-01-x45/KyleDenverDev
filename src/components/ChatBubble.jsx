@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 // Messenger-style chat head.
-// - Floats over the page; drag it anywhere and it snaps to the nearest side.
+// - Floats over the page; drag it anywhere and it stays where you drop it.
 // - Tap it: it bursts, then the chat box opens out of that spot.
 // - After the chat closes it pops back in where it was.
 const SIZE = 60
@@ -32,7 +32,7 @@ export default function ChatBubble({ pos, setPos, onOpen, returning, face }) {
 
   // keep it on screen when the window changes size
   useEffect(() => {
-    const onResize = () => setPos((q) => snap(q || defaultPos()))
+    const onResize = () => setPos((q) => clampPos(q || defaultPos()))
     window.addEventListener('resize', onResize)
     return () => window.removeEventListener('resize', onResize)
   }, [setPos])
@@ -91,7 +91,7 @@ export default function ChatBubble({ pos, setPos, onOpen, returning, face }) {
     start.current = null
     if (!s) return
     if (s.moved && drag) {
-      setPos(snap(drag))
+      setPos(clampPos(drag))
       setDrag(null)
     } else open()
   }
