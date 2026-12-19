@@ -9,7 +9,7 @@ function Shell() {
   const { pathname } = useLocation()
   const side = pathname.startsWith('/life') ? 'life' : 'dev'
 
-  // Switch the color world (Dev = black/lime, Life = ocean/aqua) on every flip.
+  // Switch the color world (Dev = black/lime, Life = charcoal/cap red) on every flip.
   useEffect(() => {
     document.documentElement.setAttribute('data-side', side)
     document.title = side === 'life' ? 'Kyle Denver — Life' : 'Kyle Denver — Developer Portfolio'

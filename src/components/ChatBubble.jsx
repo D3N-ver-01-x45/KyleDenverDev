@@ -7,8 +7,11 @@ import { useEffect, useRef, useState } from 'react'
 const SIZE = 60
 const EDGE = 16
 const BURST_MS = 280
-// the comic speech bubble types these out, one after another
-const LINES = ['Chat with me!', "I'm here right now.", 'Hey, you there?', 'Kyle Denver at your service.']
+// the comic speech bubble types this once on load, holds it ~3 s, then tucks away
+// (short on purpose so it never sits on top of the page text on phones)
+const LINES = ["I'm here right now"]
+const HOLD_MS = 3000
+const ROUNDS = 1
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 const clampPos = ({ x, y }) => {
@@ -40,7 +43,7 @@ export default function ChatBubble({ pos, setPos, onOpen, returning, face }) {
     return () => window.removeEventListener('resize', onResize)
   }, [setPos])
 
-  // a comic speech bubble types a few lines next to the chat head, once per visit
+  // a comic speech bubble types a line next to the chat head, once per visit
   useEffect(() => {
     let seen = false
     try {
@@ -52,19 +55,19 @@ export default function ChatBubble({ pos, setPos, onOpen, returning, face }) {
     let alive = true
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ;(async () => {
-      await sleep(2200)
-      for (let round = 0; round < 2 && alive; round++) {
+      await sleep(1200)
+      for (let round = 0; round < ROUNDS && alive; round++) {
         for (const line of LINES) {
           if (still) {
             setTip(line)
-            await sleep(2600)
+            await sleep(HOLD_MS)
             continue
           }
           for (let k = 1; k <= line.length && alive; k++) {
             setTip(line.slice(0, k))
             await sleep(55)
           }
-          await sleep(1700)
+          await sleep(HOLD_MS)
           for (let k = line.length - 1; k >= 0 && alive; k--) {
             setTip(line.slice(0, k))
             await sleep(22)

@@ -93,7 +93,7 @@ export default function SwipeDeck({ cards }) {
               onPointerUp={top ? onUp : undefined}
               onPointerCancel={top ? onUp : undefined}
               style={{ transform, transition, opacity, zIndex: SHOW - depth, touchAction: top ? 'pan-y' : 'auto', transformOrigin: '50% 100%' }}
-              className={`swipe-card clay absolute inset-0 overflow-hidden rounded-[28px] ${
+              className={`swipe-card clay absolute inset-0 overflow-hidden rounded-[20px] ${
                 top ? 'cursor-grab active:cursor-grabbing' : ''
               } ${top && enter ? 'swipe-enter' : ''}`}
               onAnimationEnd={top ? () => setEnter(false) : undefined}
