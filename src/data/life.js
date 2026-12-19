@@ -11,39 +11,34 @@ export const cover = {
   photo: 'images/life/kyle-cover.png',
   photoAlt: 'Kyle in a red cap and black tee, arms crossed',
   issue: ['Vol. 1 · 2026', 'The Life Issue', 'Legazpi, Albay'],
-  kicker: 'Kyle Denver · Daraga, Albay',
-  // The last line is drawn in gold
-  headline: ['I can make', 'it happen.'],
-  overview:
-    'CS student at UST-Legazpi. Amateur runner, just for fun. Every December, I take a seasonal job as a production worker at Mister Donut.',
+  kicker: 'Daraga, Albay',
+  headline: ['Kyle Denver', 'Delos Reyes'],
+  overview: 'Life outside tech — running, December shifts, and things worth keeping.',
   more: 'My story',
 }
 
 // "About me", shown right under the cover. The longer version lives in chat-worker/me.md for the chatbot.
+// "About me", shown right under the cover. Résumé credentials stay on the Dev side.
 export const about = {
   kicker: 'About me',
-  intro: "I'm Kyle Denver Delos Reyes from Daraga, Albay, a Computer Science student at the University of Santo Tomas – Legazpi.",
-  story: [
-    'My path was not a straight line. When the pandemic hit after junior high, online senior high did not work for me, and I stopped.',
-    'Moving to Sta. Maria, Bulacan changed that. I finished senior high under TVL – Computer Systems Servicing and earned my TESDA NC II, which showed me I could do more than I expected. That is why I chose Computer Science.',
+  paragraphs: [
+    "I'm Kyle Denver Delos Reyes, a 3rd-year Computer Science student at the University of Santo Tomas – Legazpi, from Daraga, Albay.",
+    "My path wasn't a straight line. When the 2020 lockdowns hit, online senior high didn't work for me, so I stopped. Moving to Sta. Maria, Bulacan gave me a fresh start—I finished senior high under TVL – Computer Systems Servicing and earned my TESDA NC II, which pushed me to come home and pursue CS.",
+    'Outside of school and coding, I run long distances just for fun, and every December I take a seasonal job as a production worker at Mister Donut.',
   ],
-  taglineTitle: 'What my tagline means',
-  tagline: 'I can make it happen, as long as it’s right, possible, and something I can responsibly commit to.',
-  taglineNote:
-    'Not that everything is possible. When something is reasonable, achievable and right to pursue, I put in the effort to make it happen.',
   approach: [
-    { title: 'I document my work', text: 'Clear notes keep information safe, show progress and let others see exactly what was done.' },
-    { title: 'I own my commitments', text: 'The work is for the person who depends on it. What was agreed gets delivered.' },
-    { title: 'I promise honestly', text: "I find out what's needed and what's possible, say so plainly, then deliver what I committed to." },
-  ],
-  bringsTitle: 'What I bring',
-  brings: [
-    'Willing to learn and adapt',
-    'Computer Systems Servicing (NC II)',
-    'Computer Science, in progress',
-    'Structured task documentation',
-    'Professional accountability',
-    'Reliable, practical delivery',
+    {
+      title: 'I write things down.',
+      text: "I keep clear notes on what I build so anyone taking over doesn't have to guess how it works.",
+    },
+    {
+      title: "Built for what's needed.",
+      text: 'I focus on making sure the project actually solves the problem for the people using it.',
+    },
+    {
+      title: 'Keep it realistic.',
+      text: "I'm upfront about what I can build and how long it takes, then I get it done.",
+    },
   ],
 }
 

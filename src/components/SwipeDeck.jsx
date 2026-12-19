@@ -56,7 +56,7 @@ export default function SwipeDeck({ cards }) {
   const url = (u) => (/^https?:/.test(u) ? u : asset(u))
 
   return (
-    <div className="mx-auto w-full max-w-[380px] select-none">
+    <div className="mx-auto w-full max-w-[288px] select-none sm:max-w-[380px]">
       <div
         className="relative aspect-[4/5] outline-none"
         tabIndex={0}
@@ -111,8 +111,8 @@ export default function SwipeDeck({ cards }) {
         })}
       </div>
 
-      <div className="mt-10 min-h-[96px] text-center" aria-live="polite">
-        <p className="text-[20px] font-semibold tracking-[-0.02em]">{card.title}</p>
+      <div className="mt-7 min-h-[76px] text-center sm:mt-10 sm:min-h-[96px]" aria-live="polite">
+        <p className="text-[18px] font-semibold tracking-[-0.02em] sm:text-[20px]">{card.title}</p>
         {card.meta && <p className="mt-1 text-[15px] text-muted">{card.meta}</p>}
         {card.credit && <p className="mt-1 text-[13px] text-muted">{card.credit}</p>}
         {card.link && (
@@ -127,7 +127,7 @@ export default function SwipeDeck({ cards }) {
         )}
       </div>
 
-      <div className="mt-4 flex items-center justify-center gap-5">
+      <div className="mt-2 flex items-center justify-center gap-5 sm:mt-4">
         <button type="button" onClick={prev} aria-label="Previous photo" className="btn-clay press !size-12 !rounded-full !p-0">
           <LuArrowLeft className="size-5" />
         </button>

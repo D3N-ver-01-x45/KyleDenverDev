@@ -1,5 +1,5 @@
 import '@fontsource-variable/inter'
-import { LuArrowDown, LuArrowUpRight, LuCheck } from 'react-icons/lu'
+import { LuArrowDown, LuArrowUpRight } from 'react-icons/lu'
 import Nav from '../components/Nav.jsx'
 import SwipeDeck from '../components/SwipeDeck.jsx'
 import { Footer } from '../components/Contact.jsx'
@@ -40,7 +40,7 @@ function Cover() {
               <span className="h-px w-10 bg-accent" aria-hidden="true" />
               {cover.kicker}
             </p>
-            <h1 className="mt-5 text-[clamp(2.9rem,6vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.045em]">
+            <h1 className="mt-5 text-[clamp(2.5rem,5.6vw,4.75rem)] font-semibold leading-[1.03] tracking-[-0.045em]">
               {cover.headline.map((line) => (
                 <span key={line} className="block">
                   {line}
@@ -95,41 +95,29 @@ function Kicker({ children }) {
 
 function About() {
   return (
-    <section id="about" className="mx-auto max-w-[1200px] scroll-mt-16 px-5 pt-20 sm:px-8 md:pt-28">
+    <section id="about" className="mx-auto max-w-[1200px] scroll-mt-16 px-5 pt-16 sm:px-8 md:pt-28">
       <Kicker>{about.kicker}</Kicker>
-      <div className="mt-6 grid gap-10 md:grid-cols-[1.2fr_1fr] md:gap-14">
-        <div>
-          <p className="text-[clamp(1.6rem,3vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.03em]">{about.intro}</p>
-          {about.story.map((t) => (
-            <p key={t} className="mt-5 text-[17px] leading-[1.6] text-muted sm:text-[18px]">
-              {t}
-            </p>
-          ))}
-        </div>
-        <figure className="clay life-card lift self-start p-7 sm:p-8">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-accent-ink">{about.taglineTitle}</p>
-          <blockquote className="mt-4 text-[clamp(1.5rem,2.6vw,1.9rem)] font-semibold leading-[1.2] tracking-[-0.03em]">
-            “{about.tagline}”
-          </blockquote>
-          <figcaption className="mt-4 text-[16px] leading-[1.55] text-muted">{about.taglineNote}</figcaption>
-        </figure>
+      <div className="mt-6 max-w-[46rem]">
+        {about.paragraphs.map((t, i) => (
+          <p
+            key={t}
+            className={
+              i === 0
+                ? 'text-[clamp(1.45rem,2.8vw,2rem)] font-semibold leading-[1.22] tracking-[-0.025em]'
+                : 'mt-5 text-[17px] leading-[1.6] text-muted sm:text-[18px]'
+            }
+          >
+            {t}
+          </p>
+        ))}
       </div>
 
       <ul className="mt-12 grid gap-5 sm:grid-cols-3">
-        {about.approach.map((a) => (
+        {about.approach.map((a, i) => (
           <li key={a.title} className="clay life-card lift p-6">
-            <p className="text-[18px] font-semibold tracking-[-0.02em]">{a.title}</p>
+            <p className="text-[13px] font-semibold tabular-nums text-accent-ink">{String(i + 1).padStart(2, '0')}</p>
+            <p className="mt-2 text-[18px] font-semibold tracking-[-0.02em]">{a.title}</p>
             <p className="mt-2 text-[15px] leading-[1.55] text-muted">{a.text}</p>
-          </li>
-        ))}
-      </ul>
-
-      <p className="mt-12 text-[15px] font-semibold">{about.bringsTitle}</p>
-      <ul className="lift mt-4 flex flex-wrap gap-2.5">
-        {about.brings.map((b) => (
-          <li key={b} className="clay inline-flex items-center gap-2 rounded-full px-4 py-2 text-[14px]">
-            <LuCheck className="size-4 text-accent-ink" aria-hidden="true" />
-            {b}
           </li>
         ))}
       </ul>
@@ -147,17 +135,17 @@ export default function Life() {
 
         <About />
 
-        <section id="album" className="mx-auto max-w-[1200px] scroll-mt-16 px-5 py-20 sm:px-8 md:py-28">
+        <section id="album" className="mx-auto max-w-[1200px] scroll-mt-16 px-5 pb-16 pt-10 sm:px-8 md:py-28">
           <div className="text-center">
             <div className="inline-flex">
               <Kicker>{album.kicker}</Kicker>
             </div>
-            <h2 className="mt-4 text-[clamp(2.2rem,4.6vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
+            <h2 className="mt-3 text-[clamp(1.9rem,4.6vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
               {album.title}
             </h2>
-            <p className="mt-3 text-[17px] text-muted">{album.hint}</p>
+            <p className="mt-1.5 text-[15px] text-muted sm:mt-3 sm:text-[17px]">{album.hint}</p>
           </div>
-          <div className="lift mt-14">
+          <div className="lift mt-6 sm:mt-14">
             <SwipeDeck cards={cards} />
           </div>
 

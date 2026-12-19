@@ -393,7 +393,7 @@ body {
 
 /* frosted Life header + reading progress */
 .life-nav {
-  background: color-mix(in srgb, var(--c-bg) 78%, transparent);
+  background: color-mix(in srgb, var(--c-bg) 85%, transparent);
   -webkit-backdrop-filter: blur(12px) saturate(1.4);
   backdrop-filter: blur(12px) saturate(1.4);
 }

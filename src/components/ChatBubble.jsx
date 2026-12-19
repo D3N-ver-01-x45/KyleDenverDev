@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 // - Floats over the page; drag it anywhere and it stays where you drop it.
 // - Tap it: it bursts, then the chat box opens out of that spot.
 // - After the chat closes it pops back in where it was.
-const SIZE = 60
+// 44px on phones so it stays out of the text, 60px on bigger screens
+const sizeNow = () => (window.innerWidth < 640 ? 44 : 60)
 const EDGE = 16
 const BURST_MS = 280
 // the comic speech bubble types this once on load, holds it ~3 s, then tucks away
@@ -15,6 +16,7 @@ const ROUNDS = 1
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 const clampPos = ({ x, y }) => {
+  const SIZE = sizeNow()
   const w = window.innerWidth
   const h = window.innerHeight
   return {
@@ -23,10 +25,11 @@ const clampPos = ({ x, y }) => {
   }
 }
 const snap = ({ x, y }) => {
+  const SIZE = sizeNow()
   const w = window.innerWidth
   return clampPos({ x: x + SIZE / 2 < w / 2 ? EDGE : w - SIZE - EDGE, y })
 }
-const defaultPos = () => snap({ x: window.innerWidth, y: window.innerHeight - SIZE - 28 })
+const defaultPos = () => snap({ x: window.innerWidth, y: window.innerHeight - sizeNow() - (sizeNow() < 60 ? EDGE : 28) })
 
 export default function ChatBubble({ pos, setPos, onOpen, returning, face }) {
   const [drag, setDrag] = useState(null) // live position while dragging
@@ -125,6 +128,7 @@ export default function ChatBubble({ pos, setPos, onOpen, returning, face }) {
     } else open()
   }
 
+  const SIZE = sizeNow()
   const onRight = p.x + SIZE / 2 > window.innerWidth / 2
 
   return (
@@ -172,7 +176,7 @@ export default function ChatBubble({ pos, setPos, onOpen, returning, face }) {
         <span className="chat-bubble-face pointer-events-none block size-full overflow-hidden rounded-full shadow-xl shadow-black/35 ring-2 ring-accent">
           {face}
         </span>
-        <span className="absolute bottom-0.5 right-0.5 size-3.5 rounded-full border-2 border-bg bg-[#31d158]" aria-hidden="true" />
+        <span className="absolute bottom-0 right-0 size-3 rounded-full sm:bottom-0.5 sm:right-0.5 sm:size-3.5 border-2 border-bg bg-[#31d158]" aria-hidden="true" />
         {burst &&
           Array.from({ length: 10 }, (_, i) => (
             <span key={i} className="chat-spark" style={{ '--a': `${i * 36}deg` }} aria-hidden="true" />
